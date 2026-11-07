@@ -28,7 +28,7 @@ Cada sección lleva sus textos como arrays en el frontmatter y sus estilos en un
 Orden de secciones en `index.astro`, de arriba a abajo:
 
 1. `Hero` — titular rotativo "Tu proyecto…" a gran escala + el problema (cobrar, cumplir, ordenar). Sin foto hasta que exista una propia (tablet en un mostrador); una de archivo aquí es una prueba falsa
-2. `PainFacts` — "Nos llaman cuando": 1 de diciembre y 40 días, con fuente, sobre la banda índigo
+2. `PainFacts` — "Nos llaman cuando": 15 de octubre y 40 días, con fuente, sobre la banda índigo
 3. `TwoDoors` — servicios de Coworkers.cl (lista con reglas) + tarjeta de Central con foto
 4. `ProductShowcase` — "Así se ve lo que instalamos": carrusel de capturas reales (`public/img/productos/`). Una lámina sin su archivo no sale en el build; sin ninguna, la sección desaparece. Las capturas no muestran nombres ni logos del motor
 5. `HowWeWork` — "Cuatro pasos. Ningún manual.", cuatro pasos sobre una línea
@@ -60,7 +60,7 @@ Sistema **Nocturne** (`UI Palette Coworkers.cl.pdf`). El **oscuro es el tema de 
 - Sombras tintadas (`--shadow-tint`, `--shadow-lg`, `--shadow-glow`), nunca negro puro. Íconos dentro de `.icon-tile` (borde en degradado). Texto con degradado solo en la palabra que importa (`.text-glow`).
 - La banda índigo se funde con el fondo por arriba y por abajo; no corta.
 - Apertura (`ui/Intro.astro`): telón índigo con grano y partículas que muestra el wordmark y se levanta (2,3 s). Se activa con `data-intro` en `<html>`, que un script inline de `Layout.astro` pone solo una vez por sesión (`sessionStorage`) y nunca con `prefers-reduced-motion`. Mientras está arriba, el hero espera; al retirarse entra en cascada.
-- Un solo momento cinematográfico: la banda "Fechas clave" (cifras fantasma en contorno que se desplazan con `animation-timeline: view()`, el 40 que cuenta al entrar y los días que faltan para el 1 de diciembre calculados en el navegador). No repetir el recurso en otras secciones.
+- Un solo momento cinematográfico: la banda "Fechas clave" (cifras fantasma en contorno que se desplazan con `animation-timeline: view()`, el 40 que cuenta al entrar y los días que faltan para el 15 de octubre calculados en el navegador). No repetir el recurso en otras secciones.
 - Movimiento: revelado al hacer scroll con `IntersectionObserver` (`.reveal` / `.in`, con desenfoque), titular rotativo en el hero, línea de pasos que se dibuja al aparecer, sección activa en el nav, spotlight que sigue al puntero en la tarjeta de Central (`pointermove`), hover con luz en botones, servicios y garantías, anillo que gira lento en el hero y una luz tenue que sigue al cursor en toda la página (`pointermove`, una actualización por frame). Todo respeta `prefers-reduced-motion` y se desactiva sin puntero fino (`hover: none`).
 - Máximo dos antetítulos (`Eyebrow`) en toda la página. Cero guiones largos. Cero puntos medios como separador en texto visible.
 

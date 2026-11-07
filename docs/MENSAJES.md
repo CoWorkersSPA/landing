@@ -62,13 +62,13 @@ El modelo estudiantil no desaparece del hero: baja un nivel. Aquí ya no pide na
 
 - 54,6% de las facturas de pymes pequeñas se paga después de 30 días; promedio 40 días. _Xepelin / La Tercera, julio 2026._
 - Más del 70% de las empresas del Biobío está en los niveles más bajos de madurez digital. _Ministerio de Economía, Digitaliza tu Pyme 2026._
-- 1 de diciembre de 2026: la Ley 21.719 aplica a toda empresa, sin importar el tamaño.
+- 15 de octubre de 2027: la Ley 21.719 aplica a toda empresa, sin importar el tamaño.
 
 Fuera del banco: morosidad de Duemint, inasistencia de proveedores de agendas, "67% manual" vía Rankaglia. Sirven para dimensionar, no para publicar.
 
 ## 05 — Por audiencia
 
-**Pyme (Don Luis, Marcela).** Le importa que funcione mañana, que no la haga sentir tonta, alguien a quien llamar. Entrar por el problema con fecha ("la ley de datos llega el 1 de diciembre", "40 días para cobrar una factura"). Pruebas: instalación en persona, alcance escrito en 30 minutos, sin licencia por usuario. Evitar: nombres de tecnología, "ERP", el modelo estudiantil antes de resolver su problema.
+**Pyme (Don Luis, Marcela).** Le importa que funcione mañana, que no la haga sentir tonta, alguien a quien llamar. Entrar por el problema con fecha ("la ley de datos llega el 15 de octubre", "40 días para cobrar una factura"). Pruebas: instalación en persona, alcance escrito en 30 minutos, sin licencia por usuario. Evitar: nombres de tecnología, "ERP", el modelo estudiantil antes de resolver su problema.
 
 **Contador (Patricio).** Le importa no quedar mal con su cliente y un proveedor que aparezca. Entrar por la 21.719 como problema de sus 45 clientes y la auditoría a precio fijo con nombre y apellido. Pruebas: informe en tres semanas, precio fijo, equipo local. Evitar: posicionarse como reemplazo de Nubox o de su trabajo.
 
@@ -83,7 +83,7 @@ Fuera del banco: morosidad de Duemint, inasistencia de proveedores de agendas, "
 | Bio de redes        | "Software que se entiende. Concepción."                                                  | Sobrio                              | Muy corta |
 | Correo al contador  | Asunto con la ley y la fecha; precio fijo y plazo                                        | Profesional, concreto               | Corta     |
 | Propuesta / deck    | Problema → solución → qué incluye → precio → quién revisa                                | Formal en proceso, cercano en trato | Media     |
-| Anuncios            | "1 de diciembre. ¿Tus datos están ordenados?"                                            | Urgente sin alarmismo               | Muy corta |
+| Anuncios            | "15 de octubre. ¿Tus datos están ordenados?"                                             | Urgente sin alarmismo               | Muy corta |
 | Reclutamiento       | "Tareas reales, pagadas al aceptarse, compatibles con el semestre"                       | Compañero, honesto                  | Corta     |
 
 ## 07 — Lo que no se dice
