@@ -1,9 +1,6 @@
 ---
 // src/components/sections/Team.astro
 // Historia de marca, versión "home o pitch" (estrategia, sección 02), sobre foto a sangre.
-import { mailto } from "../../config";
-
-const STUDENT_HREF = mailto("Quiero trabajar con Coworkers.cl");
 
 const paragraphs = [
   "Empezó en una mesa de la Santa María. Cinco compañeros de Ingeniería en Informática, cada uno obsesionado con una cosa distinta: gestión, la máquina, el sistema, la seguridad, los datos. Cuando uno presentaba algo, los otros cuatro siempre encontraban algo. Eso era el equipo.",
@@ -35,10 +32,6 @@ const paragraphs = [
         </p>
       ))}
     </div>
-    <p class="student reveal" data-delay="3">
-      ¿Estudias en Concepción? Tareas reales, pagadas al aceptarse y compatibles
-      con el semestre: <a href={STUDENT_HREF}>escríbenos</a>.
-    </p>
   </div>
 </section>
 
