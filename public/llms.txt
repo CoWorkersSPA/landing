@@ -2,12 +2,14 @@
 
 > Empresa de software para pymes en Concepción, Chile, construida con talento universitario. Resuelve un problema concreto del negocio (cobrar, cumplir con la ley de datos, ordenar) con software que se entiende a la primera y que es del cliente. Tagline: "Software que se entiende."
 
-Coworkers SpA tiene dos capas:
+Coworkers.cl ofrece dos formas de resolverlo, con el mismo peso: software ya construido (Central) o software hecho a medida. En la primera reunión se define cuál conviene, o una mezcla de los dos.
 
-- **Coworkers.cl** (corporativa): desarrollo a medida, automatizaciones e infraestructura para pymes y compradores técnicos. El equipo son cinco socios de Ingeniería en Informática de la Universidad Técnica Federico Santa María y estudiantes universitarios de Concepción a los que forman, revisan y pagan por cada entrega aceptada.
-- **Central, de Coworkers.cl**: la línea de soluciones para la pyme que atiende en el mostrador. Una tablet que se usa con el dedo, sin manual, instalada en persona. Soluciones: Central Datos (auditoría y cumplimiento de la Ley 21.719 de datos personales, vigente desde el 15 de octubre de 2027), Central Cobros (cobranza automática por WhatsApp y correo) y cotizaciones para ferreterías y distribuidoras.
+- **Central, de Coworkers.cl** (listo para usar): software ya construido que reúne ventas, inventario, cobranza y cotizaciones conectados, con el logo y los datos del cliente. Se usa con el dedo, sin manual, y se instala en persona en el local. Soluciones: Central Datos (auditoría y cumplimiento de la Ley 21.719 de datos personales, vigente desde el 15 de octubre de 2027), Central Cobros (cobranza automática por WhatsApp y correo) y cotizaciones para ferreterías y distribuidoras.
+- **Software a medida** (hecho para cómo trabaja el cliente): pantallas y portales, automatizaciones e integraciones con las herramientas que el cliente ya usa, para lo que ninguna solución estándar resuelve. Lo que se construye se conecta con Central si el cliente lo usa.
 
-## Lo que se instala
+El equipo son cinco socios de Ingeniería en Informática de la Universidad Técnica Federico Santa María y estudiantes universitarios de Concepción a los que forman, revisan y pagan por cada entrega aceptada.
+
+## Lo que se instala con Central
 
 La página muestra capturas reales de lo que Coworkers.cl instala, con una empresa de ejemplo y datos ficticios:
 
@@ -22,7 +24,7 @@ La página muestra capturas reales de lo que Coworkers.cl instala, con una empre
 ## Cómo trabajan
 
 1. Reunión de 30 minutos en el local del cliente, sin costo. El cliente sale con el alcance escrito, contrate o no.
-2. El proyecto se corta en tareas chicas con criterio de aceptación claro; cada tarea va a un estudiante, que cobra al aceptarse la entrega.
+2. Con Central, se configura con los datos del cliente. A medida, el proyecto se corta en tareas chicas con criterio de aceptación claro; cada tarea va a un estudiante, que cobra al aceptarse la entrega.
 3. Ninguna tarea se integra sin revisión de uno de los cinco socios.
 4. Instalación en persona y mantención: una sola mensualidad cubre servidor, respaldo, mejoras y soporte con nombre.
 
@@ -42,7 +44,7 @@ La página muestra capturas reales de lo que Coworkers.cl instala, con una empre
 
 ## Páginas
 
-- [Inicio](https://coworkers.cl/): servicios, Central, capturas de lo que se instala, cómo trabajan, compromisos, equipo y contacto.
+- [Inicio](https://coworkers.cl/): las dos formas de resolverlo (Central y software a medida), capturas de lo que se instala, cómo trabajan, compromisos, equipo y contacto.
 
 ## Lo que no es
 
