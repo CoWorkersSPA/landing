@@ -4,15 +4,17 @@ Derivado de _Estrategia de marca - Coworkers.cl y Central_ (v1.0, 19 sep 2026) y
 
 Revisado el 24 de septiembre de 2026 tras una auditoría de marketing de la landing. El cambio de fondo está en la sección 04: el sistema rotativo del hero se mantiene como mecanismo, pero cambia de sujeto. Los cambios de esa revisión van marcados **[rev. 24 sep]**.
 
+Revisado el 1 de diciembre de 2026 por un cambio de enfoque de la empresa: ahora se ofrecen con el mismo peso **Central** (software ya construido) y **software a medida**. Antes los servicios iban primero y Central era la línea para el mostrador. Los cambios de esa revisión van marcados **[rev. 1 dic]**. La regla de fondo: ninguna de las dos ofertas pesa más que la otra en el texto ni en el diseño, y la reunión de 30 minutos es donde se elige el camino.
+
 ---
 
 ## 01 — Mensaje central
 
-Coworkers.cl ayuda a pymes de Biobío a resolver un problema concreto de su negocio (cobrar, cumplir, ordenar) con software que se entiende y que es suyo, construido y revisado por un equipo universitario de Concepción al que cada proyecto forma y paga.
+Coworkers.cl ayuda a pymes de Biobío a resolver un problema concreto de su negocio (cobrar, cumplir, ordenar) con software que se entiende y que es suyo, ya construido (Central) o hecho a su medida, instalado en persona y revisado por un equipo universitario de Concepción al que cada proyecto forma y paga. **[rev. 1 dic]**
 
 ## 02 — Propuesta de valor
 
-Resolvemos problemas de gestión en pymes que hoy funcionan con cuaderno, WhatsApp y memoria: cobranza, cumplimiento de la ley de datos, cotizaciones e inventario. Lo hacemos sobre un motor de software empresarial completo que es del cliente; lo que usa es una pantalla que entiende el primer día, instalada en persona por gente de Concepción. El precio viene de la estructura (servidores propios, software libre, estudiantes formados y revisados), no del descuido.
+Resolvemos problemas de gestión en pymes que hoy funcionan con cuaderno, WhatsApp y memoria: cobranza, cumplimiento de la ley de datos, cotizaciones e inventario. Hay dos caminos. **Central** es software ya construido y conectado (ventas, inventario, cobranza, cotizaciones) que se instala y funciona; **a medida** es lo que se construye cuando la operación del cliente es distinta y ninguna solución estándar la resuelve, conectado a Central si el cliente lo usa. En los dos casos, lo que el cliente usa es una pantalla que entiende el primer día, instalada en persona por gente de Concepción, sobre un sistema completo que es suyo. El precio viene de la estructura (servidores propios, software libre, estudiantes formados y revisados), no del descuido. **[rev. 1 dic]**
 
 ## 03 — Taglines (evaluación de las decididas)
 
@@ -26,7 +28,7 @@ Resolvemos problemas de gestión en pymes que hoy funcionan con cuaderno, WhatsA
 
 ## 04 — Jerarquía para la landing corporativa
 
-**Nivel 1 · Titular: [rev. 24 sep]** se mantiene el sistema rotativo, cambia el sujeto. Ahora es **"Tu pyme, …"** y rota sobre resultados del cliente: cobrando a tiempo · en regla con la ley de datos · con el inventario al día · sin depender del cuaderno · atendida sin hacer esperar.
+**Nivel 1 · Titular: [rev. 24 sep]** se mantiene el sistema rotativo, cambia el sujeto. Ahora es **"Tu pyme, …"** y rota sobre resultados del cliente: cobrando a tiempo · con el inventario al día · en regla con la ley de datos · sin depender del cuaderno · con el software que le falta. **[rev. 1 dic]** La última frase nombra la necesidad sin decidir el camino: sirve igual para Central y para a medida. Ninguna frase del titular nombra un producto.
 
 El mecanismo rotativo se conserva porque la estrategia lo pide y porque es la firma visual de la página. Lo que cambia es de quién habla. Las frases anteriores —_paga la carrera de alguien_, _le da experiencia real a un estudiante_, _mantiene a alguien en la universidad_, _contrata talento de regiones_— describían lo que el dinero del cliente hace por un tercero: son razones para **preferirnos**, no para **querer comprar**, y abrir con ellas pedía un favor antes de ofrecer un servicio. Agravado porque la frase rota cada 3,2 segundos: el visitante lee una, no las cinco, y la que le toque tiene que funcionar sola. Con el sujeto invertido, cualquiera de las cinco es una promesa.
 
@@ -34,7 +36,7 @@ Se retira también _"cuesta menos de lo que te dijeron"_: era la única orientad
 
 Sigue retirada _"financia a las mentes de Chile"_: contradice la voz "segura, no grandilocuente".
 
-**Nivel 2 · Apoyo: [rev. 24 sep]** Software que se entiende el primer día, instalado en tu local por gente de Concepción. Lo construye un equipo universitario al que formamos, revisamos y pagamos por cada entrega.
+**Nivel 2 · Apoyo: [rev. 24 sep]** **[rev. 1 dic]** Software que ya funciona o hecho a tu medida, según lo que tu negocio necesite. Lo instalamos en tu local, en persona, y se entiende el primer día. Lo construye un equipo universitario al que formamos, revisamos y pagamos por cada entrega.
 
 El modelo estudiantil no desaparece del hero: baja un nivel. Aquí ya no pide nada, explica por qué el precio se sostiene. El problema concreto (cobrar, cumplir, ordenar) pasa al titular rotativo, que es donde el lector lo busca.
 
@@ -44,7 +46,7 @@ El modelo estudiantil no desaparece del hero: baja un nivel. Aquí ya no pide na
 | ----------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Lo tuyo es tuyo               | Sistema, datos y código en tus manos. Si un día prefieres a otro, te vas con todo.                | Núcleo de software libre; modo "en tu local" sin mensualidad. _La entrega de código con licencia está pendiente de contrato._ |
 | Se entiende a la primera      | Sin manual, sin capacitación, sin implementador. Si necesita teclado, no es nuestro.              | Instalación presencial en Gran Concepción; interfaz táctil por rubro.                                                         |
-| Empiezas por lo que necesitas | Compras la solución a un problema. Debajo trabaja un sistema completo, tuyo, para cuando crezcas. | Ventas, compras, inventario, proyectos y contabilidad presentes desde el día uno.                                             |
+| Empiezas por lo que necesitas | Compras la solución a un problema, lista o a tu medida. Puedes crecer después sin migrar nada. | Ventas, compras, inventario, proyectos y contabilidad presentes desde el día uno en Central.                                             |
 | Nadie entrega sin revisión    | Ninguna tarea entra sin pasar por los socios.                                                     | Cinco socios de Ingeniería en Informática UTFSM; estudiantes pagados por entrega aceptada.                                    |
 
 **Nivel 4 · Banco de pruebas (verificables hoy):**
@@ -78,7 +80,7 @@ Fuera del banco: morosidad de Duemint, inasistencia de proveedores de agendas, "
 
 | Canal               | Titular                                                                                  | Tono                                | Extensión |
 | ------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------- | --------- |
-| Landing corporativa | Rotativo "Tu pyme, …" con el resultado + apoyo con el cómo y el equipo                   | Directo, joven, sin humo            | Corta     |
+| Landing corporativa | Rotativo "Tu pyme, …" con el resultado + apoyo con las dos vías (Central y a medida)       | Directo, joven, sin humo            | Corta     |
 | Landing de Central    | "Tuyo. Aunque nosotros no estemos." (cuando exista la cláusula) + una solución con fecha | Claro, cálido, cero jerga           | Corta     |
 | Bio de redes        | "Software que se entiende. Concepción."                                                  | Sobrio                              | Muy corta |
 | Correo al contador  | Asunto con la ley y la fecha; precio fijo y plazo                                        | Profesional, concreto               | Corta     |
@@ -102,12 +104,13 @@ Fuera del banco: morosidad de Duemint, inasistencia de proveedores de agendas, "
 
 | Sección (`src/components/sections/`) | Mensaje que carga                                                                    |
 | ------------------------------------ | ------------------------------------------------------------------------------------ |
-| `Hero`                               | Titular rotativo "Tu pyme, …" con el resultado + apoyo con el cómo y el equipo       |
-| `PainFacts`                          | Dos hechos con fecha (Ley 21.719 y 40 días) + puente al cierre                       |
-| `TwoDoors`                           | Central primero, con Datos y Cobros (Caja no se promete), y las tres líneas después    |
-| `HowWeWork`                          | Treinta minutos en tu local → tareas chicas → revisión → instalación y mantención    |
-| `Guarantees`                         | Los cuatro pilares de la estrategia                                                  |
-| `Team`                               | Historia corta (versión "home o pitch") + "estamos partiendo" + puerta a estudiantes |
+| `Hero`                               | Titular rotativo "Tu pyme, …" con el resultado + apoyo con las dos vías              |
+| `PainFacts`                          | Dos hechos con fecha (Ley 21.719 y 40 días) + puente al cierre que sirve a las dos   |
+| `TwoDoors`                           | Dos tarjetas gemelas, mismo peso: Central ("Ya está hecho") y a medida ("Hecho para cómo trabajas tú"). Sin foto, para que ninguna pese más. Caja no se promete |
+| `ProductShowcase`                    | Capturas reales de Central. Lo a medida no se ilustra hasta que haya material real   |
+| `HowWeWork`                          | Treinta minutos en tu local (ahí se elige el camino) → configurar o entregar → instalación → mantención |
+| `Guarantees`                         | Los cuatro pilares, válidos para Central y para a medida                             |
+| `Team`                               | "Cinco socios revisan todo lo que entregamos" + historia corta + "estamos partiendo" |
 | `FinalCta`                           | Formulario, alcance escrito en 30 minutos y la prueba de precio                      |
 
 Fuera del sitio por decisión del 19 de septiembre: "Lo que no somos", "Lo que te queda", el banco de pruebas y la cifra del 70% del Biobío (lenguaje interno, no de cliente).

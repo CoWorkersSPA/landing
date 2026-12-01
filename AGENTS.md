@@ -2,9 +2,9 @@
 
 ## Contexto del proyecto
 
-Landing corporativa de **Coworkers.cl**, una empresa de software para pymes con sede en Concepción, Chile, construida con talento universitario. Tiene dos capas: **Coworkers.cl** (servicios: desarrollo a medida, automatizaciones, infraestructura; talento y reclutamiento) y **Central, de Coworkers.cl** (la línea de soluciones para pymes: Datos, Cobros, cotizaciones). El equipo son cinco socios de Ingeniería en Informática de la UTFSM y estudiantes de Concepción a los que forman, revisan y pagan por entrega.
+Landing corporativa de **Coworkers.cl**, una empresa de software para pymes con sede en Concepción, Chile, construida con talento universitario. Desde el 1 de diciembre de 2026 ofrece **dos cosas con el mismo peso**: **Central, de Coworkers.cl** (software ya construido para pymes: ventas, inventario, cobranza, cotizaciones; Datos y Cobros) y **software a medida** (pantallas y portales, automatizaciones, integraciones). Ninguna va por encima de la otra en el texto ni en el diseño; la reunión de 30 minutos es donde se elige el camino. Talento y reclutamiento siguen como línea aparte. El equipo son cinco socios de Ingeniería en Informática de la UTFSM y estudiantes de Concepción a los que forman, revisan y pagan por entrega.
 
-Este repositorio contiene únicamente la landing pública: presenta las dos puertas, explica cómo trabajan e invita a agendar una reunión inicial sin costo. No es la plataforma del producto ni la página de Central.
+Este repositorio contiene únicamente la landing pública: presenta las dos ofertas, explica cómo trabajan e invita a agendar una reunión inicial sin costo. No es la plataforma del producto ni la página de Central.
 
 **Fuente de verdad del contenido**: `docs/MENSAJES.md` (marco de mensajes), derivado de _Estrategia de marca - Coworkers.cl y Central_ e _Investigación de mercado - Módulos y servicios Central_ (ambos del 19 de septiembre de 2026). El mockup antiguo (`UI_mockups_para_Coworkers_cl.pdf`) queda deprecado para el copy; solo sirve como referencia visual. Cualquier cambio de copy debe respetar `docs/MENSAJES.md`, en especial la sección "Lo que no se dice".
 
@@ -27,9 +27,9 @@ Cada sección lleva sus textos como arrays en el frontmatter y sus estilos en un
 
 Orden de secciones en `index.astro`, de arriba a abajo:
 
-1. `Hero` — titular rotativo "Tu proyecto…" a gran escala + el problema (cobrar, cumplir, ordenar). Sin foto hasta que exista una propia (tablet en un mostrador); una de archivo aquí es una prueba falsa
+1. `Hero` — titular rotativo "Tu pyme, …" a gran escala sobre resultados del cliente, sin nombrar un producto, + apoyo con las dos vías. Sin foto hasta que exista una propia (tablet en un mostrador); una de archivo aquí es una prueba falsa
 2. `PainFacts` — "Nos llaman cuando": 15 de octubre y 40 días, con fuente, sobre la banda índigo
-3. `TwoDoors` — servicios de Coworkers.cl (lista con reglas) + tarjeta de Central con foto
+3. `TwoDoors` — dos tarjetas gemelas del mismo tamaño y esqueleto (kicker, título, texto, tres puntos, botón): Central ("Ya está hecho") y a medida ("Hecho para cómo trabajas tú"). Sin foto a propósito: una sola foto inclinaba la balanza hacia Central
 4. `ProductShowcase` — "Así se ve lo que instalamos": carrusel de capturas reales (`public/img/productos/`). Una lámina sin su archivo no sale en el build; sin ninguna, la sección desaparece. Las capturas no muestran nombres ni logos del motor
 5. `HowWeWork` — "Cuatro pasos. Ningún manual.", cuatro pasos sobre una línea
 6. `Guarantees` — "Lo que puedes exigirnos": los cuatro pilares en 2×2
