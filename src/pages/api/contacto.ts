@@ -138,7 +138,8 @@ export async function POST({
         },
         body: cuerpo,
         redirect: "manual",
-        signal: AbortSignal.timeout(10_000),
+        // Menos que los 10 s en que Vercel puede cortar la función con su propia página de error.
+        signal: AbortSignal.timeout(8_000),
       },
     );
 

@@ -68,6 +68,12 @@ test("firma y envía los campos con la IP del visitante", async () => {
   assert.equal(cabeceras.get("x-firma"), firma(momento, cuerpo));
 });
 
+test("deja de esperar antes de que Vercel corte la función a los 10 s", async (t) => {
+  const plazo = t.mock.method(AbortSignal, "timeout");
+  await enviar();
+  assert.equal(plazo.mock.calls[0].arguments[0], 8_000);
+});
+
 test("CONTACTO_URL reemplaza la dirección", async () => {
   process.env.CONTACTO_URL = "http://127.0.0.1:9/prueba";
   await enviar();
