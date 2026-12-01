@@ -8,4 +8,6 @@ COPY . .
 
 EXPOSE 4322
 
-CMD ["npm", "run", "dev", "--", "--host", "--port", "4322"]
+# .astro/dev.json es el bloqueo del servidor de desarrollo. Por el volumen queda en el host y
+# sobrevive al contenedor; al arrancar nunca hay otro servidor dentro, así que siempre sobra.
+CMD ["sh", "-c", "rm -f .astro/dev.json && exec npm run dev -- --host --port 4322"]
