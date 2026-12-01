@@ -7,21 +7,21 @@ import { mailto } from "../../config";
 const services = [
   {
     icon: "ph-code",
-    title: "Software que se adapta a tu trabajo",
+    title: "Pantallas y portales a tu medida",
     description:
-      "Un portal para tus clientes, una pantalla interna o un sitio que hace algo más que mostrar información. Construimos lo que tu negocio necesita cuando una solución estándar no basta.",
+      "Un portal donde tus clientes consultan y piden, una pantalla interna para tu equipo o un sitio que hace algo más que mostrar información.",
     tags: ["Software a medida", "Portales", "Sitios web"],
   },
   {
     icon: "ph-arrows-clockwise",
-    title: "Automatización de procesos",
+    title: "Automatizaciones que trabajan por ti",
     description:
       "Cobranza que recuerda sola, citas que se confirman, reportes que se preparan y documentos que se procesan sin transcribirlos a mano. Menos tareas repetitivas, más tiempo para trabajar.",
     tags: ["Cobranza", "Citas", "Reportes", "Documentos"],
   },
   {
     icon: "ph-plugs-connected",
-    title: "Integraciones que conectan tus sistemas",
+    title: "Conexión con lo que ya usas",
     description:
       "Conectamos las herramientas que ya utilizas para que compartan información y trabajen juntas. Menos datos duplicados, menos pasos manuales y procesos que fluyen de principio a fin.",
     tags: ["Integraciones", "Sincronización", "Flujos de trabajo"],
@@ -35,16 +35,16 @@ const CENTRAL_HREF = mailto("Quiero saber más de Central by Coworkers");
 
 <section class="section" id="servicios">
   <div class="container">
-    <Eyebrow text="Dos puertas, una empresa" class="reveal" />
+    <Eyebrow text="Dos formas de resolverlo" class="reveal" />
 
     <h2 class="section-title reveal">
-      Una base que funciona. Soluciones que se adaptan.
+      Listo para usar, o hecho a tu medida.
     </h2>
 
     <p class="section-intro reveal">
-      Central reúne las herramientas que tu empresa necesita para trabajar
-      conectada. Y cuando necesitas algo más, en Coworkers construimos lo que
-      falta.
+      Si tu problema es común, Central ya lo resuelve. Si tu operación es
+      distinta, lo construimos. En la primera reunión te decimos cuál de los
+      dos te conviene, sin empujarte a ninguno.
     </p>
 
     <div class="doors">
@@ -61,23 +61,21 @@ const CENTRAL_HREF = mailto("Quiero saber más de Central by Coworkers");
           loading="lazy"
         />
 
-        <p class="kicker">Central by Coworkers</p>
+        <p class="kicker">Central, de Coworkers.cl</p>
 
         <h3>
-          Tu trabajo, <em>conectado.</em>
+          Ya está hecho. <em>Empieza mañana.</em>
         </h3>
 
         <p>
-          Correo con el nombre de tu empresa, archivos y documentos en la
-          nube, herramientas de gestión y una sola identidad para acceder.
-          Servicios que funcionan por separado, pero están pensados para
-          trabajar juntos.
+          Ventas, inventario, cobranza y cotizaciones conectados, con tu logo y
+          tus datos. Lo que vendes descuenta de la bodega y queda en la
+          contabilidad, sin planillas que no cuadran.
         </p>
 
         <p>
-          Empieza con lo que necesitas hoy y amplía las capacidades a medida
-          que tu negocio crece. Y si necesitas algo específico, podemos
-          construirlo e integrarlo.
+          Lo instalamos en tu local y se usa con el dedo, sin manual. Una sola
+          mensualidad, sin licencia por usuario.
         </p>
 
         <Button href={CENTRAL_HREF} icon="ph-arrow-right">
@@ -87,13 +85,12 @@ const CENTRAL_HREF = mailto("Quiero saber más de Central by Coworkers");
 
       <div class="services">
         <div class="services-intro reveal">
-          <p class="services-kicker">Desarrollo e integración</p>
-          <h3>Lo que tu negocio necesita y ningún sistema resuelve por sí solo.</h3>
+          <p class="services-kicker">Software a medida</p>
+          <h3>Hecho para cómo <em>trabajas tú.</em></h3>
           <p>
-            No tienes que cambiar tu manera de trabajar para encajar en un
-            sistema. Analizamos tus procesos y construimos soluciones que
-            responden a tus necesidades, conectadas con las herramientas que
-            ya utilizas cuando tiene sentido.
+            Un portal para tus clientes, una automatización, una conexión entre
+            tus sistemas o una pantalla interna. Analizamos tu proceso y
+            construimos lo que ninguna solución estándar resuelve.
           </p>
         </div>
 
@@ -115,6 +112,12 @@ const CENTRAL_HREF = mailto("Quiero saber más de Central by Coworkers");
             </div>
           </article>
         ))}
+
+        <div class="services-cta reveal">
+          <Button href="#agendar" variant="ghost" icon="ph-arrow-right">
+            Contarnos qué necesitas
+          </Button>
+        </div>
       </div>
     </div>
   </div>
@@ -161,6 +164,15 @@ const CENTRAL_HREF = mailto("Quiero saber más de Central by Coworkers");
     line-height: 1.2;
     max-width: 28ch;
     margin-bottom: 12px;
+  }
+
+  .services-intro h3 em {
+    font-style: italic;
+    color: var(--coral-300);
+  }
+
+  .services-cta {
+    margin-top: 24px;
   }
 
   .services-intro > p:last-child {

@@ -489,6 +489,15 @@ const copies = [-1, 0, 1].flatMap((copy) =>
   background: transparent;
   color: var(--n-100);
   overflow: auto;
+
+  /* El telón es negro en los dos temas, así que el texto y los controles se quedan con los valores
+     del tema oscuro: con los del claro, el título y la descripción se funden con el fondo. */
+  --n-100: #f3f5fe;
+  --n-400: #b2b6ca;
+  --n-700: #595d6c;
+  --a-200: #e7e5fe;
+  --surface: #232532;
+  --text: #e9e9ed;
 }
 
 .lightbox[open] {
