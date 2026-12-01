@@ -2,18 +2,19 @@
 // Única ruta del sitio que se renderiza a demanda (prerender = false): todo lo demás sigue
 // siendo estático. En Vercel se despliega como función; en `astro dev` corre igual, así que el
 // formulario se prueba local sin `vercel dev`.
-// Entrega el formulario por Brevo, que ya figura como encargado del tratamiento en /privacidad:
-// no se suma ningún proveedor nuevo, que es lo mínimo exigible a una empresa que vende
-// cumplimiento de la Ley 21.719.
+// Entrega el formulario a nuestro propio servidor de correo: firma los datos y la API de Correo
+// los deja en los buzones de hola@. No interviene ningún proveedor de envío.
 //
-// Variable de entorno requerida en Vercel: BREVO_API_KEY.
-// Sin ella la función responde 503 y el formulario muestra el correo como alternativa.
+// Variable de entorno requerida en Vercel: CONTACTO_SECRETO (CONTACTO_URL solo para pruebas).
+// Sin el secreto la función responde 503 y el formulario muestra el correo como alternativa.
 
 import type { APIContext } from "astro";
+import { createHmac } from "node:crypto";
 
 export const prerender = false;
 
 const BUZON = "hola@coworkers.cl";
+const API = "https://central.coworkers.cl/correo/entrada/contacto";
 
 /** Mínimo de segundos entre que se pinta el formulario y se envía. Un bot rellena al instante. */
 const MIN_SEGUNDOS = 3;
@@ -39,6 +40,7 @@ const limpiar = (v: unknown, max: number): string =>
         .replace(/[\u0000-\u001f\u007f]/g, " ")
         .trim()
         .slice(0, max)
+        .toWellFormed() // el corte puede partir un emoji
     : "";
 
 const json = (estado: number, cuerpo: Record<string, unknown>) =>
@@ -108,54 +110,52 @@ export async function POST({
     return responder(400, { error: "Ese correo no se ve bien escrito." });
   }
 
-  const clave = import.meta.env.BREVO_API_KEY ?? process.env.BREVO_API_KEY;
-  if (!clave) {
-    console.error("[contacto] falta BREVO_API_KEY");
-    return responder(503, {
+  const secreto =
+    process.env.CONTACTO_SECRETO ?? import.meta.env?.CONTACTO_SECRETO;
+  const fallo = (estado: number) =>
+    responder(estado, {
       error: "No pudimos enviarlo. Escríbenos a " + BUZON + ".",
     });
+  if (!secreto) {
+    console.error("[contacto] falta CONTACTO_SECRETO");
+    return fallo(503);
   }
 
-  const cuerpo = [
-    `Nombre:   ${nombre}`,
-    `Teléfono: ${telefono}`,
-    `Correo:   ${correo || "no dejó"}`,
-    "",
-    mensaje || "(sin mensaje)",
-    "",
-    "—",
-    "Enviado desde el formulario de coworkers.cl",
-  ].join("\n");
+  const cuerpo = JSON.stringify({ nombre, telefono, correo, mensaje, ip });
+  const momento = String(Math.floor(Date.now() / 1000));
 
   try {
-    const r = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: {
-        "api-key": clave,
-        "content-type": "application/json",
-        accept: "application/json",
+    const r = await fetch(
+      process.env.CONTACTO_URL ?? import.meta.env?.CONTACTO_URL ?? API,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-momento": momento,
+          "x-firma": createHmac("sha256", secreto)
+            .update(`${momento}.${cuerpo}`)
+            .digest("hex"),
+        },
+        body: cuerpo,
+        redirect: "manual",
+        signal: AbortSignal.timeout(10_000),
       },
-      body: JSON.stringify({
-        sender: { name: "Formulario coworkers.cl", email: BUZON },
-        to: [{ email: BUZON }],
-        // Responder al correo va directo al cliente cuando dejó uno.
-        ...(correo ? { replyTo: { email: correo, name: nombre } } : {}),
-        subject: `Agendar 30 min — ${nombre}`,
-        textContent: cuerpo,
-      }),
-    });
+    );
 
-    if (!r.ok) {
-      console.error("[contacto] Brevo respondió", r.status, await r.text());
-      return responder(502, {
-        error: "No pudimos enviarlo. Escríbenos a " + BUZON + ".",
+    if (r.status === 429) {
+      return responder(429, {
+        error: "Demasiados envíos seguidos. Intenta más tarde.",
       });
+    }
+    // La API responde 200 sin cuerpo; un 200 en HTML es un desafío o una página intermedia.
+    const html = r.headers.get("content-type")?.includes("text/html");
+    if (r.status !== 200 || html) {
+      console.error("[contacto] la API respondió", r.status, await r.text());
+      return fallo(502);
     }
   } catch (e) {
     console.error("[contacto] fallo de red", e);
-    return responder(502, {
-      error: "No pudimos enviarlo. Escríbenos a " + BUZON + ".",
-    });
+    return fallo(502);
   }
 
   return responder(200, {});
