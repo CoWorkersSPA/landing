@@ -42,7 +42,13 @@
     z-index: var(--z-intro);
     display: grid;
     place-items: center;
-    background: var(--section);
+    /* Gradiente del manual: del Purple claro de la izquierda al Dark Blue de la derecha. */
+    background: linear-gradient(
+      100deg,
+      var(--section-glow) 0%,
+      var(--section) 34%,
+      var(--bg) 100%
+    );
     overflow: hidden;
     isolation: isolate;
     clip-path: inset(0 0 0 0);
@@ -77,8 +83,8 @@
     top: -30vw;
     background: radial-gradient(
       closest-side,
-      var(--section-ghost) 0%,
-      color-mix(in srgb, var(--section-ghost) 40%, transparent) 55%,
+      color-mix(in srgb, var(--section-ghost) 60%, transparent) 0%,
+      color-mix(in srgb, var(--section-ghost) 24%, transparent) 55%,
       transparent 100%
     );
     animation: intro-aurora calc(0.75s * var(--k)) ease-out both;
@@ -90,8 +96,8 @@
     bottom: -30vw;
     background: radial-gradient(
       closest-side,
-      color-mix(in srgb, var(--coral) 40%, transparent) 0%,
-      color-mix(in srgb, var(--coral) 16%, transparent) 55%,
+      color-mix(in srgb, var(--purple-glow) 40%, transparent) 0%,
+      color-mix(in srgb, var(--purple-glow) 16%, transparent) 55%,
       transparent 100%
     );
     animation: intro-aurora calc(0.75s * var(--k)) ease-out calc(0.05s * var(--k)) both;

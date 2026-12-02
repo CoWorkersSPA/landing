@@ -143,9 +143,15 @@ const offers = [
     flex-direction: column;
     padding: 36px;
     border-radius: var(--radius-lg);
-    background: var(--surface);
+    /* gradiente 2 del manual en diagonal: el Purple asoma en la esquina y se disuelve en la superficie */
+    background: linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--purple) 30%, var(--surface)) 0%,
+      var(--surface) 46%
+    );
     box-shadow:
       var(--shadow-lg),
+      inset 0 1px 0 color-mix(in srgb, var(--a-100) 10%, transparent),
       inset 0 0 0 1px var(--divider);
     transition:
       transform 0.6s var(--ease),
@@ -156,7 +162,7 @@ const offers = [
     transform: translateY(-4px);
     box-shadow:
       0 30px 70px -28px var(--shadow-tint),
-      0 0 0 1px color-mix(in srgb, var(--coral) 32%, transparent);
+      0 0 0 1px color-mix(in srgb, var(--purple-glow) 32%, transparent);
   }
 
   /* Foco de luz bajo el cursor */
@@ -168,7 +174,7 @@ const offers = [
     z-index: -1;
     background: radial-gradient(
       360px circle at var(--mx) var(--my),
-      color-mix(in srgb, var(--coral) 10%, transparent),
+      color-mix(in srgb, var(--purple-glow) 10%, transparent),
       transparent 60%
     );
     opacity: 0;
@@ -188,8 +194,8 @@ const offers = [
     padding: 1px;
     background: radial-gradient(
       420px circle at var(--mx) var(--my),
-      color-mix(in srgb, var(--coral-300) 70%, transparent),
-      color-mix(in srgb, var(--coral) 22%, transparent) 40%,
+      color-mix(in srgb, var(--purple-300) 70%, transparent),
+      color-mix(in srgb, var(--purple-glow) 22%, transparent) 40%,
       transparent 70%
     );
     -webkit-mask:
@@ -212,7 +218,7 @@ const offers = [
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--coral-300);
+    color: var(--purple-300);
     margin-bottom: 12px;
   }
 
@@ -224,7 +230,7 @@ const offers = [
 
   .offer h3 em {
     font-style: italic;
-    color: var(--coral-300);
+    color: var(--purple-300);
   }
 
   .offer-text {

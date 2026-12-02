@@ -66,7 +66,13 @@ const facts = [
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: var(--section);
+    /* Gradiente 2 del manual (Dark Blue a Purple), en diagonal: nace en el fondo y se enciende. */
+    background: linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--bg) 62%, var(--section)) 0%,
+      var(--section) 55%,
+      var(--section-glow) 100%
+    );
     color: var(--a-100);
     padding-block: 112px 120px;
     /* Los bordes se desvanecen con máscara, no pintando --bg opaco encima. Así el fondo de la
@@ -108,7 +114,7 @@ const facts = [
     top: -30%;
     background: radial-gradient(
       closest-side,
-      var(--section-ghost) 0%,
+      color-mix(in srgb, var(--section-ghost) 55%, transparent) 0%,
       color-mix(in srgb, var(--section-glow) 60%, transparent) 46%,
       color-mix(in srgb, var(--section-glow) 22%, transparent) 72%,
       transparent 100%
@@ -123,9 +129,9 @@ const facts = [
     bottom: -40%;
     background: radial-gradient(
       closest-side,
-      color-mix(in srgb, var(--coral) 30%, transparent) 0%,
-      color-mix(in srgb, var(--coral) 14%, transparent) 46%,
-      color-mix(in srgb, var(--coral) 5%, transparent) 72%,
+      color-mix(in srgb, var(--purple-glow) 30%, transparent) 0%,
+      color-mix(in srgb, var(--purple-glow) 14%, transparent) 46%,
+      color-mix(in srgb, var(--purple-glow) 5%, transparent) 72%,
       transparent 100%
     );
   }
@@ -189,7 +195,7 @@ const facts = [
   .fact-live {
     margin-top: 10px;
     font-size: 14px;
-    color: var(--coral-200);
+    color: var(--purple-200);
   }
   .fact-live::before {
     content: "";
@@ -198,7 +204,7 @@ const facts = [
     height: 6px;
     border-radius: 50%;
     margin-right: 8px;
-    background: var(--coral-300);
+    background: var(--purple-300);
     vertical-align: 2px;
   }
   .fact::before {
@@ -209,7 +215,7 @@ const facts = [
     left: 0;
     height: 1px;
     width: 72px;
-    background: linear-gradient(90deg, var(--coral-300), transparent);
+    background: linear-gradient(90deg, var(--purple-300), transparent);
     transform-origin: left;
     transform: scaleX(0);
     transition: transform 0.9s var(--ease) 0.3s;
@@ -252,14 +258,14 @@ const facts = [
     text-underline-offset: 4px;
     text-decoration-color: color-mix(
       in srgb,
-      var(--coral-300) 60%,
+      var(--purple-300) 60%,
       transparent
     );
     text-decoration-thickness: 1px;
     transition: text-decoration-color 0.3s var(--ease);
   }
   .band-cta a:hover {
-    text-decoration-color: var(--coral-300);
+    text-decoration-color: var(--purple-300);
   }
   .fact-s {
     margin-top: 14px;

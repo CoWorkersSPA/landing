@@ -27,7 +27,7 @@
     flex: none;
     background: transparent;
     border: 0;
-    border-radius: var(--radius);
+    border-radius: var(--radius-ctl);
     color: var(--n-500);
     font-size: 19px;
     line-height: 1;
@@ -60,7 +60,7 @@
   const meta = document.querySelector<HTMLMetaElement>(
     'meta[name="theme-color"]',
   );
-  const COLORS = { dark: "#161826", light: "#f2f3fa" };
+  const COLORS = { dark: "#12141e", light: "#e9e9ed" };
 
   const apply = (theme: "dark" | "light") => {
     root.setAttribute("data-theme", theme);

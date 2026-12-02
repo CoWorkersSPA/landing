@@ -15,7 +15,8 @@ const AGENDA_WA = waLink(
 <section class="close" id="agendar">
   <div class="close-bg" aria-hidden="true">
     <span class="orb"></span>
-    <span class="ring"></span>
+    {/* Cinta 3D del manual de marca: queda al fondo y a la derecha, detrás del formulario. */}
+    <img class="ribbon" src="/img/marca/cinta-lazo.webp" width="1600" height="900" alt="" loading="lazy" decoding="async" />
   </div>
   <div class="container">
     <h2 class="reveal">
@@ -95,34 +96,32 @@ const AGENDA_WA = waLink(
     border-radius: 50%;
     background: radial-gradient(
       closest-side,
-      color-mix(in srgb, var(--coral) 20%, transparent) 0%,
+      color-mix(in srgb, var(--purple-glow) 20%, transparent) 0%,
       color-mix(in srgb, var(--section-ghost) 40%, transparent) 55%,
       color-mix(in srgb, var(--section-ghost) 16%, transparent) 78%,
       transparent 100%
     );
   }
-  .ring {
-    /* anillo fino, descentrado a la derecha: profundidad sin ser un relleno */
-    /* La altura se limita a la sección: si el anillo se saliera, overflow lo cortaría y el trazo
-               quedaría partido en seco justo en la unión. */
-    position: absolute;
+  /* La cinta se funde hacia los bordes para que el formulario siga siendo lo que se lee. En claro
+     .ribbon se apaga y el degradado 1 del manual (blanco a Purple) sube desde abajo. */
+  .ribbon {
     right: -14vw;
-    top: 0;
-    width: 52vw;
-    height: min(52vw, 100%);
-    max-width: 780px;
-    max-height: 780px;
-    border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--coral) 22%, transparent);
-    -webkit-mask-image: linear-gradient(200deg, #000 30%, transparent 75%);
-    mask-image: linear-gradient(200deg, #000 30%, transparent 75%);
+    bottom: -6%;
+    width: min(78vw, 1280px);
+    height: auto;
+    opacity: 0.6;
+    -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 55%);
+    mask-image: linear-gradient(90deg, transparent 8%, #000 55%);
   }
-  .ring::before {
+  :global(:root[data-theme="light"]) .close-bg::before {
     content: "";
     position: absolute;
-    inset: 14%;
-    border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--coral) 12%, transparent);
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 30%,
+      color-mix(in srgb, var(--purple) 22%, transparent) 100%
+    );
   }
   h2 {
     font-size: clamp(34px, 4.8vw, 60px);

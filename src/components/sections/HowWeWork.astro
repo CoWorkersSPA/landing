@@ -45,7 +45,7 @@ const steps = [
     </div>
     <div class="step-cta reveal" data-delay="2">
       <p>El primer paso es media hora y no te cuesta nada.</p>
-      <Button href="#agendar" icon="ph-arrow-right">
+      <Button href="#agendar">
         Agendar los 30 minutos
       </Button>
     </div>
@@ -88,9 +88,9 @@ const steps = [
     z-index: -1;
     background: radial-gradient(
       closest-side,
-      color-mix(in srgb, var(--coral) 16%, transparent) 0%,
-      color-mix(in srgb, var(--coral) 9%, transparent) 40%,
-      color-mix(in srgb, var(--coral) 3%, transparent) 68%,
+      color-mix(in srgb, var(--purple-glow) 16%, transparent) 0%,
+      color-mix(in srgb, var(--purple-glow) 9%, transparent) 40%,
+      color-mix(in srgb, var(--purple-glow) 3%, transparent) 68%,
       transparent 100%
     );
   }
@@ -131,9 +131,9 @@ const steps = [
     background: linear-gradient(
       90deg,
       transparent,
-      var(--coral) 12%,
-      var(--coral-300) 50%,
-      var(--coral) 88%,
+      var(--purple-glow) 12%,
+      var(--purple-300) 50%,
+      var(--purple-glow) 88%,
       transparent
     );
     transform-origin: left;
@@ -157,7 +157,7 @@ const steps = [
     border-radius: 50%;
     background: var(--bg);
     border: 1px solid var(--n-700);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--coral) 0%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--purple-glow) 0%, transparent);
     transition:
       border-color 0.5s var(--ease),
       background-color 0.5s var(--ease),
@@ -165,9 +165,9 @@ const steps = [
     transition-delay: calc(0.35s + var(--i) * 0.28s);
   }
   .steps.in .step::before {
-    border-color: var(--coral-300);
-    background: radial-gradient(circle, var(--coral-200) 0 3px, var(--bg) 4px);
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--coral) 14%, transparent);
+    border-color: var(--purple-300);
+    background: radial-gradient(circle, var(--purple-200) 0 3px, var(--bg) 4px);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--purple-glow) 14%, transparent);
   }
   .step h3 {
     font-size: 20px;
@@ -179,7 +179,7 @@ const steps = [
     font-size: 16px;
   }
   .step:hover h3 {
-    color: var(--coral-200);
+    color: var(--purple-200);
   }
   @media (max-width: 1023px) {
     h2 {
@@ -212,9 +212,9 @@ const steps = [
       background: linear-gradient(
         180deg,
         transparent,
-        var(--coral) 12%,
-        var(--coral-300) 50%,
-        var(--coral) 88%,
+        var(--purple-glow) 12%,
+        var(--purple-300) 50%,
+        var(--purple-glow) 88%,
         transparent
       );
       transform-origin: top;
