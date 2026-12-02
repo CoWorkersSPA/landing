@@ -1,111 +1,168 @@
-# CoWorkers
+<div align="center">
 
-## coworkers.cl - Landing Page
+# Coworkers.cl
 
-Landing corporativa de **Coworkers.cl**, empresa de software para pymes en Concepción, Chile.
+**Landing pública de Coworkers.cl**, una empresa de software para pymes en Concepción, Chile, hecha con talento universitario.
 
-### Sobre este repositorio
+Presenta con el mismo peso las dos ofertas de la empresa, **Central** (software ya construido para ventas, inventario, cobranza y cotizaciones) y **software a medida**, explica cómo trabajan e invita a agendar una reunión inicial de 30 minutos, sin costo. No es la plataforma del producto ni la página de Central.
 
-Este proyecto contiene el código fuente de la landing pública de Coworkers.cl: presenta las dos puertas (servicios y Central), explica cómo trabajan e invita a agendar una reunión inicial sin costo. El contenido sigue `docs/MENSAJES.md`.
+![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-### Stack
+[Secciones](#secciones) · [Diseño](#diseño) · [Inicio rápido](#inicio-rápido) · [Configuración](#configuración) · [Estructura](#estructura-del-repositorio) · [Contenido](#contenido-y-reglas)
 
-- **Astro**
-- **Docker**
+![Vistas de Inicio, Central y a medida, y Agendar](docs/images/portada.png)
 
-```text
-CoWorkers/
- ├── .astro/
- ├── .dockerignore
- ├── .env
- ├── .env.schema
- ├── .gitignore
- ├── .prettierrc
- ├── .vscode/
- │   ├── extensions.json
- │   └── launch.json
- ├── AGENTS.md
- ├── README.md
- ├── astro.config.mjs
- ├── docker/
- │   ├── Dockerfile
- │   └── Dockerfile.dev
- ├── docker-compose.yml
- ├── docs/
- │   └── MENSAJES.md
- ├── package-lock.json
- ├── package.json
- ├── public/
- │   ├── img/
- │   │   ├── meson-mostrador.jpg
- │   │   └── socios.jpg
- │   ├── favicon-32.png
- │   ├── favicon-512.png
- │   ├── favicon.ico
- │   ├── google1e45388488b659c4.html
- │   ├── llms.txt
- │   └── robots.txt
- ├── src/
- │   ├── components/
- │   │   ├── layout/
- │   │   │   ├── Footer.astro
- │   │   │   └── Header.astro
- │   │   ├── sections/
- │   │   │   ├── FinalCta.astro
- │   │   │   ├── Guarantees.astro
- │   │   │   ├── Hero.astro
- │   │   │   ├── HowWeWork.astro
- │   │   │   ├── PainFacts.astro
- │   │   │   ├── Team.astro
- │   │   │   └── TwoDoors.astro
- │   │   └── ui/
- │   │       ├── Button.astro
- │   │       ├── ContactForm.astro
- │   │       ├── Eyebrow.astro
- │   │       ├── Intro.astro
- │   │       ├── ThemeToggle.astro
- │   │       └── Wordmark.astro
- │   ├── layouts/
- │   │   └── Layout.astro
- │   ├── pages/
- │   │   ├── api/
- │   │   │   └── contacto.ts
- │   │   ├── 404.astro
- │   │   ├── gracias.astro
- │   │   ├── index.astro
- │   │   ├── privacidad.astro
- │   │   └── terminos.astro
- │   ├── styles/
- │   │   └── global.css
- │   └── config.ts
- ├── tsconfig.json
- └── vercel.json
-```
+<sub>Capturas del tema oscuro. El sitio también tiene tema claro.</sub>
 
-### Arquitectura de componentes
+</div>
 
-Los componentes se dividen en tres carpetas según su responsabilidad:
+---
 
-- **`layout/`** — piezas que envuelven toda la página (header y footer), se usan una sola vez.
-- **`sections/`** — un componente por cada bloque de contenido de la landing, ensamblados en orden dentro de `index.astro`. Cada uno arma sus propios datos y no recibe props.
-- **`ui/`** — piezas reutilizables y genéricas (botones, cards, tags) que distintas secciones instancian con datos propios vía props.
+## Secciones
 
-## Cómo levantar el proyecto
+La página se arma en este orden dentro de `src/pages/index.astro`:
 
-Este proyecto está configurado para ejecutarse exclusivamente utilizando Docker.
+| Sección | Contenido |
+|---|---|
+| Hero | Titular rotativo "Tu pyme, …" sobre resultados del cliente, con las dos vías de entrada |
+| Nos llaman cuando | Dos fechas con fuente (15 de octubre y 40 días), sobre la única banda saturada de la página |
+| Dos formas de resolverlo | Tarjetas gemelas de Central y de software a medida, del mismo tamaño y esqueleto |
+| Así se ve lo que instalamos | Carrusel de capturas reales de los módulos |
+| Cómo trabajamos | Cuatro pasos sobre una línea |
+| Lo que puedes exigirnos | Los cuatro compromisos en una rejilla 2×2 |
+| Equipo | La historia corta de los cinco socios |
+| Agendar | Formulario de contacto y canales |
 
-1. Asegúrate de tener **Docker** y **Docker Compose** instalados en tu sistema.
-2. Abre una terminal en la raíz del proyecto (`CoWorkers`).
-3. Construye y levanta el contenedor ejecutando:
+Además hay páginas de `/privacidad`, `/terminos`, `/gracias` y `/404`.
+
+## Diseño
+
+Sigue el manual de marca del diseñador, sobre el sistema Nocturne.
+
+| Elemento | Detalle |
+|---|---|
+| Colores | Dark Blue `#12141e`, Purple `#522f9d`, Light Purple `#8f84d3` y White `#e9e9ed`, con dos gradientes de marca |
+| Temas | Oscuro (predeterminado) y claro; se elige con el botón del header o sigue al sistema |
+| Tipografía | Magnetik (variable); mientras no esté el archivo, se usa la del sistema |
+| Imagen | Cintas 3D del manual en el hero y en el cierre |
+| Formas | Botones y campos de esquinas suaves (10px), tarjetas de 24px |
+| Íconos | [Phosphor](https://phosphoricons.com/) |
+| Movimiento | Revelado al hacer scroll, titular rotativo y luz que sigue al puntero; todo respeta `prefers-reduced-motion` |
+
+Los tokens (colores, radios, contenedor) viven en `src/styles/global.css` y se consumen con `var(--…)`. Las reglas completas están en [AGENTS.md](AGENTS.md).
+
+## Tecnologías
+
+| Capa | Herramienta |
+|---|---|
+| Framework | [Astro 7](https://astro.build/), sitio estático |
+| Estilos | [Tailwind CSS 4](https://tailwindcss.com/) mediante `@tailwindcss/vite`, más CSS propio por componente |
+| Lenguaje | TypeScript |
+| Hosting | [Vercel](https://vercel.com/) con `@astrojs/vercel` |
+| SEO | `@astrojs/sitemap`, JSON-LD de organización, `robots.txt` y `llms.txt` |
+| Contenedores | Docker y Docker Compose |
+| Calidad | `astro check`, Prettier y tests con `node --test` |
+
+El sitio es estático. El adaptador de Vercel existe solo por `/api/contacto`, la única ruta que se ejecuta en el servidor.
+
+## Inicio rápido
+
+El proyecto se ejecuta con [Docker](https://www.docker.com/).
 
 ```bash
+git clone https://github.com/LukasGarrido/CoWorkers.git
+cd CoWorkers
+cp .env.schema .env
 docker compose up --build -d
 ```
 
-4. La aplicación estará disponible en [http://localhost:4322](http://localhost:4322). Gracias a la configuración de volumenes, cualquier cambio en los archivos de la carpeta `src/` se reflejará instantáneamente en el navegador.
+La página queda en `http://localhost:4322`. El código de `src/` se sincroniza con el contenedor y los cambios se ven al instante.
 
-Para detener el servidor en cualquier momento, ejecuta:
+### Comandos
+
+| Comando | Acción |
+|---|---|
+| `docker compose up --build -d` | Levantar el entorno de desarrollo |
+| `docker compose logs -f` | Ver los registros |
+| `docker compose down` | Detener |
+| `npm run build` | Compilar para producción |
+| `npx astro check` | Revisar tipos |
+| `npm run test` | Tests del formulario de contacto |
+| `npm run format` | Formatear con Prettier |
+
+`npm run build` y `npx astro check` deben pasar limpios antes de abrir un PR.
+
+## Configuración
+
+Las variables de entorno están documentadas en [`.env.schema`](.env.schema), que sí se versiona y nunca lleva valores.
+
+| Variable | Uso |
+|---|---|
+| `CONTACTO_SECRETO` | Secreto compartido con la API de Correo: firma cada envío del formulario hacia hola@coworkers.cl |
+
+Para generarlo:
 
 ```bash
-docker compose down
+openssl rand -hex 32
 ```
+
+Si falta, `/api/contacto` responde 503 y el formulario le indica a la persona que escriba por correo; la página no se cae. En producción las variables se cargan en Vercel (Settings → Environment Variables). El archivo `.env` contiene secretos y no debe subirse al repositorio.
+
+Los datos de contacto (correo y WhatsApp) están en [`src/config.ts`](src/config.ts).
+
+## Contenido y reglas
+
+El texto de la página sale de [`docs/MENSAJES.md`](docs/MENSAJES.md), el marco de mensajes derivado de la estrategia de marca y la investigación de mercado. Cualquier cambio de copy debe respetarlo, en especial su sección "Lo que no se dice". Si cambia el copy, también cambia [`public/llms.txt`](public/llms.txt), que dice lo mismo para los asistentes de IA.
+
+## Estructura del repositorio
+
+```text
+├── docker/                  # Dockerfile de producción y de desarrollo
+├── docs/
+│   └── MENSAJES.md          # Marco de mensajes: fuente de verdad del copy
+├── public/
+│   ├── img/
+│   │   ├── marca/           # Cintas 3D del manual de marca
+│   │   └── productos/       # Capturas del carrusel
+│   ├── llms.txt             # Resumen para asistentes de IA
+│   └── robots.txt
+├── src/
+│   ├── components/
+│   │   ├── layout/          # Header y Footer, una sola vez por página
+│   │   ├── sections/        # Un componente por bloque, sin props
+│   │   └── ui/              # Piezas reutilizables con props
+│   ├── layouts/             # Plantilla HTML base, SEO y tema
+│   ├── pages/               # Páginas y /api/contacto
+│   ├── styles/              # Tokens y estilos globales
+│   └── config.ts            # Correo y WhatsApp
+├── tests/                   # Tests del formulario
+├── AGENTS.md                # Reglas para asistentes de IA
+├── astro.config.mjs
+├── docker-compose.yml
+└── vercel.json              # Redirecciones y cabeceras
+```
+
+## Arquitectura de componentes
+
+- **`layout/`**: piezas que envuelven toda la página, se usan una sola vez.
+- **`sections/`**: un componente por bloque de contenido, ensamblados en orden en `index.astro`. Cada uno lleva sus textos como arrays y sus estilos en un `<style>` propio.
+- **`ui/`**: piezas reutilizables (botón, antetítulo, formulario) que las secciones instancian con props.
+
+## Personalización
+
+| Qué cambiar | Dónde |
+|---|---|
+| Colores, radios y contenedor | `src/styles/global.css` |
+| Textos de una sección | El array del frontmatter de su componente en `src/components/sections/` |
+| Titulares rotativos del hero | `phrases` en `Hero.astro` |
+| Correo y WhatsApp | `src/config.ts` |
+| Capturas del carrusel | `public/img/productos/` |
+| Cintas del manual de marca | `public/img/marca/` |
+
+## Licencia
+
+Sin licencia abierta: todos los derechos reservados por Coworkers SpA.
