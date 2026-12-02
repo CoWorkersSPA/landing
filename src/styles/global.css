@@ -3,76 +3,87 @@
 
 @source "../src";
 
-/* ---------- Tokens: Nocturne (UI Palette Coworkers.cl) ----------
-   El oscuro es el tema de marca y el predeterminado (brief de identidad, sección 06). El claro es
-   una variante: mismos tokens con otros valores, nunca otra hoja de estilos.
+/* ---------- Tokens: identidad Coworkers.cl (manual del diseñador, 2026) ----------
+   Cuatro colores de marca y dos gradientes:
+     Dark Blue #12141e · Purple #522f9d · Light Purple #8f84d3 · White #e9e9ed
+     Gradiente 1: blanco a Purple. Gradiente 2: Dark Blue a Purple.
+   El oscuro es el tema de marca y el predeterminado. El claro es una variante: mismos tokens con
+   otros valores, nunca otra hoja de estilos.
 
-   Las rampas (--n-*, --a-*, --coral-*) significan "contraste contra el fondo", no "claridad
-   absoluta": 100 es siempre lo más contrastado (texto) y 900 lo más cercano al fondo. Por eso el
-   tema claro solo invierte sus valores y los componentes no necesitan saber en qué tema están. */
+   Las rampas (--n-*, --a-*) significan "contraste contra el fondo", no "claridad absoluta": 100 es
+   siempre lo más contrastado (texto) y 900 lo más cercano al fondo. Por eso el tema claro solo
+   invierte sus valores y los componentes no necesitan saber en qué tema están. */
 :root {
-  --bg: #161826;
-  --surface: #232532;
-  --text: #e9e9ed;
-  --accent: #9184d9;
-  --section: #262a60;
-  --section-glow: #353b80;
-  --section-ghost: #4c5397;
+  --bg: #12141e; /* Dark Blue */
+  --surface: #1b1d2c;
+  --text: #e9e9ed; /* White */
+  --accent: #8f84d3; /* Light Purple */
+  --section: #522f9d; /* Purple: la banda saturada */
+  --section-glow: #6a45bb;
+  --section-ghost: #8f84d3;
 
-  --n-100: #f3f5fe;
-  --n-200: #e4e7f5;
-  --n-300: #cfd3e5;
-  --n-400: #b2b6ca;
-  --n-500: #9397ab;
-  --n-600: #75798c;
-  --n-700: #595d6c;
-  --n-800: #3f424d;
-  --n-900: #292b31;
+  --n-100: #f4f4f7;
+  --n-200: #e9e9ed;
+  --n-300: #d0d0da;
+  --n-400: #b3b3c2;
+  --n-500: #9494a8;
+  --n-600: #747487;
+  --n-700: #565668;
+  --n-800: #3a3a4a;
+  --n-900: #252634;
 
-  --a-100: #f5f4ff;
-  --a-200: #e7e5fe;
-  --a-300: #d2cefd;
-  --a-400: #b5abfc;
-  --a-500: #968ae0;
-  --a-600: #796cbf;
-  --a-700: #5d5294;
-  --a-800: #423a6a;
-  --a-900: #2b2741;
+  --a-100: #f6f4fd;
+  --a-200: #e6e2f8;
+  --a-300: #cdc7f0;
+  --a-400: #b0a7e6;
+  --a-500: #8f84d3;
+  --a-600: #7468b8;
+  --a-700: #5a4c97;
+  --a-800: #3e3470;
+  --a-900: #261f45;
 
-  /* Paleta: índigo + coral, con el violeta como marca. Proporción 60-30-10.
-       - Grises azulados y fondo (60). Índigo (--section, --section-ghost) como atmósfera dominante.
-       - --accent violeta (30): marca y acción. Nav, botones, íconos, palabras destacadas.
-       - --coral (10): la luz cálida de la página y el único secundario. Resplandores, la línea de
-         pasos, la tarjeta de Central, el contador de la banda. Siempre plano: sin degradados ni halos. */
-  --coral: #d1746a;
-  --coral-200: #f2d4cf;
-  --coral-300: #e5a79f;
-  --coral-800: #5a2a25;
+  /* Familia Purple: la luz de la página. --purple-glow es el Purple de marca llevado a la
+     luminosidad de las cintas del manual, para resplandores y líneas; los -200/-300 son sus tintes
+     de texto. Los degradados de marca viven abajo (--grad-*). */
+  --purple: #522f9d;
+  --purple-glow: #6c47c9;
+  --purple-200: #dcd6f6;
+  --purple-300: #b9aeee;
+  --purple-800: #2f1b5f;
 
-  --divider: color-mix(in srgb, var(--text) 16%, transparent);
+  /* Error: el manual no define uno. Se mantiene un rojo apagado solo para estados de error, para que
+     no se confunda con el violeta de "ok". */
+  --error: #d1746a;
+  --error-200: #f2d4cf;
+
+  --grad-1: linear-gradient(90deg, #e9e9ed, #522f9d);
+  --grad-2: linear-gradient(90deg, #12141e, #522f9d);
+  /* Texto con degradado: en oscuro blanco a Light Purple, en claro Dark Blue a Purple. */
+  --grad-text: linear-gradient(105deg, #e9e9ed 0%, #b0a7e6 55%, #8f84d3 100%);
+
+  --divider: color-mix(in srgb, var(--text) 14%, transparent);
   --font: "Magnetik", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --radius: 8px;
-  --radius-lg: 14px;
+  --radius: 10px;
+  --radius-lg: 24px;
+  --radius-ctl: 10px; /* botones y campos: esquinas suaves, no de píldora */
   --container: 1200px;
   --gutter: 24px;
   --nav-h: 68px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Luz ambiental: el acento como resplandor, nunca como relleno.
-       Dos tonos de la misma paleta (violeta del acento + índigo de la banda) para que los
-       degradados no sean planos. */
-  --glow-a: color-mix(in srgb, var(--coral) 14%, transparent);
-  --glow-i: color-mix(in srgb, var(--section-ghost) 44%, transparent);
+  /* Luz ambiental: el violeta como resplandor, nunca como relleno grande. */
+  --glow-a: color-mix(in srgb, var(--purple-glow) 18%, transparent);
+  --glow-i: color-mix(in srgb, var(--section) 55%, transparent);
   --glow-soft: color-mix(in srgb, var(--accent) 10%, transparent);
 
   /* Sombras tintadas con el fondo: nunca negro puro. */
-  --shadow-tint: color-mix(in srgb, #06071a 70%, transparent);
+  --shadow-tint: color-mix(in srgb, #05060c 75%, transparent);
   --shadow-lg:
     0 24px 60px -24px var(--shadow-tint),
     0 0 0 1px color-mix(in srgb, var(--a-400) 14%, transparent);
   --shadow-glow:
     0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
-    0 12px 40px -14px color-mix(in srgb, var(--accent) 55%, transparent);
+    0 12px 40px -14px color-mix(in srgb, var(--purple-glow) 70%, transparent);
 
   /* Capas: fondo ambiental, contenido, navbar, telón de apertura. */
   --z-ambient: -1;
@@ -86,56 +97,59 @@
 
 /* ---------- Tema claro ----------
    Se activa con data-theme="light" en <html>, que fija un script en línea de Layout.astro antes
-   del primer pintado (preferencia guardada, si no la del sistema). Sin JavaScript queda el oscuro. */
+   del primer pintado (preferencia guardada, si no la del sistema). Sin JavaScript queda el oscuro.
+   Sobre el blanco de marca el acento pasa a ser el Purple #522f9d (8:1), como en el manual. */
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --bg: #f2f3fa;
-  --surface: #ffffff;
-  --text: #1a1c2e;
-  --accent: #6b5cc4;
-  /* violeta más oscuro: 4.9:1 sobre --bg, el de marca no llega a AA en claro */
-  --section: #d2d8f6;
-  /* la banda sigue siendo la única superficie saturada: debe separarse del fondo */
-  --section-glow: #bcc4ee;
-  --section-ghost: #a2abdf;
+  --bg: #e9e9ed; /* White */
+  --surface: #f6f6f9;
+  --text: #12141e;
+  --accent: #522f9d;
+  --section: #cfc8ee; /* la banda sigue siendo la única superficie saturada */
+  --section-glow: #b9afe6;
+  --section-ghost: #9a8fdc;
 
-  --n-100: #14161f;
-  --n-200: #23263a;
-  --n-300: #363b52;
-  --n-400: #4f5570;
-  --n-500: #63687f;
-  --n-600: #82869a;
-  --n-700: #9fa4ba;
-  --n-800: #d1d5e2;
-  --n-900: #e8eaf3;
+  --n-100: #12141e;
+  --n-200: #1e2030;
+  --n-300: #343648;
+  --n-400: #4d4f63;
+  --n-500: #5d5f73;
+  --n-600: #80829a;
+  --n-700: #a4a6b8;
+  --n-800: #d0d1dc;
+  --n-900: #e0e0e8;
 
-  --a-100: #2a2350;
-  --a-200: #3b3270;
-  --a-300: #4f4490;
-  --a-400: #6b5cc4;
-  --a-500: #8b7fd6;
-  --a-600: #a99fe3;
-  --a-700: #c7c0ee;
-  --a-800: #ded9f7;
-  --a-900: #eeecfd;
+  --a-100: #1c1540;
+  --a-200: #2d2060;
+  --a-300: #3f2c82;
+  --a-400: #522f9d;
+  --a-500: #7b64c8;
+  --a-600: #a597dc;
+  --a-700: #c6bdea;
+  --a-800: #ddd7f3;
+  --a-900: #eceaf8;
 
-  --coral: #c4564a;
-  /* más saturado que en oscuro: los resplandores al 12% deben verse sobre claro */
-  --coral-200: #5a2a25;
-  --coral-300: #8f3f35;
-  --coral-800: #f2d4cf;
+  --error: #b8483c;
+  --error-200: #6b2b24;
+
+  --purple-glow: #7b55d6;
+  --purple-200: #2d1a63;
+  --purple-300: #522f9d;
+  --purple-800: #e3dcf6;
+
+  --grad-text: linear-gradient(105deg, #12141e 0%, #2f1b6b 45%, #522f9d 100%);
 
   /* La luz ambiental baja de intensidad: sobre claro, el mismo porcentaje mancha. */
-  --glow-a: color-mix(in srgb, var(--coral) 10%, transparent);
+  --glow-a: color-mix(in srgb, var(--purple-glow) 12%, transparent);
   --glow-i: color-mix(in srgb, var(--section-ghost) 34%, transparent);
   --glow-soft: color-mix(in srgb, var(--accent) 8%, transparent);
 
-  /* Sombras tintadas de índigo, nunca negras. */
-  --shadow-tint: color-mix(in srgb, #2a2f6b 20%, transparent);
+  /* Sombras tintadas de Purple, nunca negras. */
+  --shadow-tint: color-mix(in srgb, #522f9d 22%, transparent);
   --shadow-lg:
     0 24px 60px -24px var(--shadow-tint),
-    0 0 0 1px color-mix(in srgb, var(--a-400) 18%, transparent);
+    0 0 0 1px color-mix(in srgb, var(--a-400) 16%, transparent);
   --shadow-glow:
     0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
     0 12px 40px -14px color-mix(in srgb, var(--accent) 38%, transparent);
@@ -269,7 +283,7 @@ body::after {
     pointer-events: none;
     background: radial-gradient(
       520px circle at var(--cx) var(--cy),
-      color-mix(in srgb, var(--coral) 7%, transparent),
+      color-mix(in srgb, var(--purple-glow) 7%, transparent),
       transparent 70%
     );
   }
@@ -384,17 +398,29 @@ html.theme-wipe::view-transition-new(root) {
   mix-blend-mode: multiply;
 }
 
-/* Texto con degradado del acento: para la palabra que importa, no para párrafos. */
+/* Texto con degradado de marca (--grad-text): para la palabra que importa, no para párrafos. */
 .text-glow {
-  background: linear-gradient(
-    120deg,
-    var(--a-200) 0%,
-    var(--a-300) 45%,
-    var(--accent) 100%
-  );
+  background: var(--grad-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Cintas 3D del manual de marca (public/img/marca). Son WebP con el negro convertido en transparencia,
+   así se funden con cualquier fondo sin depender de mix-blend-mode (que no cruza el aislamiento de
+   las secciones). 
+   cada sección pone su degradado de reemplazo. */
+.ribbon {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  max-width: none;
+  object-fit: cover;
+}
+
+:root[data-theme="light"] .ribbon {
+  /* En claro la cinta se invierte (púrpura profundo) para leerse sobre el blanco de marca. */
+  filter: invert(1) hue-rotate(180deg) saturate(1.3) brightness(0.8);
 }
 
 /* Tile de ícono: cuadrado con borde en degradado y luz interior. Base de servicios y garantías. */
@@ -405,7 +431,7 @@ html.theme-wipe::view-transition-new(root) {
   justify-content: center;
   width: 52px;
   height: 52px;
-  border-radius: 12px;
+  border-radius: 16px;
   color: var(--a-300);
   background:
     linear-gradient(var(--surface), var(--surface)) padding-box,

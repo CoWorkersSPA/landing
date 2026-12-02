@@ -26,7 +26,8 @@ const ROTATION_MS = 4000;
     <span class="orb orb-a"></span>
     <span class="orb orb-b"></span>
     <span class="mesh"></span>
-    <span class="ring"></span>
+    {/* Cinta 3D del manual de marca: WebP con transparencia (ver .ribbon en global.css). */}
+    <img class="ribbon" src="/img/marca/cinta-lazo.webp" width="1600" height="900" alt="" decoding="async" fetchpriority="low" />
   </div>
   <div class="container">
     <Eyebrow text="Software para pymes. Concepción, Chile." class="reveal in" />
@@ -44,7 +45,7 @@ const ROTATION_MS = 4000;
         día.
       </p>
       <div class="ctas">
-        <Button href="#agendar" icon="ph-arrow-right">
+        <Button href="#agendar">
           Agendar 30 min
         </Button>
         <Button href="#servicios" variant="ghost">
@@ -94,9 +95,9 @@ const ROTATION_MS = 4000;
                farthest-corner todavía quedaba color ahí y el border-radius lo cortaba en seco. */
     background: radial-gradient(
       closest-side,
-      color-mix(in srgb, var(--coral) 24%, transparent) 0%,
-      color-mix(in srgb, var(--coral) 13%, transparent) 40%,
-      color-mix(in srgb, var(--coral) 4%, transparent) 68%,
+      color-mix(in srgb, var(--purple-glow) 24%, transparent) 0%,
+      color-mix(in srgb, var(--purple-glow) 13%, transparent) 40%,
+      color-mix(in srgb, var(--purple-glow) 4%, transparent) 68%,
       transparent 100%
     );
   }
@@ -109,9 +110,9 @@ const ROTATION_MS = 4000;
     bottom: 0;
     background: radial-gradient(
       closest-side,
-      color-mix(in srgb, var(--section-ghost) 60%, transparent) 0%,
-      color-mix(in srgb, var(--section-ghost) 30%, transparent) 40%,
-      color-mix(in srgb, var(--section-ghost) 10%, transparent) 68%,
+      color-mix(in srgb, var(--section) 70%, transparent) 0%,
+      color-mix(in srgb, var(--section) 34%, transparent) 40%,
+      color-mix(in srgb, var(--section) 10%, transparent) 68%,
       transparent 100%
     );
   }
@@ -131,34 +132,54 @@ const ROTATION_MS = 4000;
     mask-image: radial-gradient(60% 70% at 72% 45%, #000 0%, transparent 100%);
     opacity: 0.6;
   }
-  .ring {
-    position: absolute;
-    right: -6vw;
+  /* La cinta ocupa la mitad derecha y se funde hacia la izquierda: el texto casi nunca
+     queda sobre ella. En claro .ribbon se apaga y el degradado 1 (.wash) toma su lugar. */
+  .ribbon {
+    right: -20vw;
     top: 50%;
     translate: 0 -50%;
-    width: 44vw;
-    height: 44vw;
-    max-width: 700px;
-    max-height: 700px;
-    border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--coral) 22%, transparent);
-    -webkit-mask-image: linear-gradient(250deg, #000 20%, transparent 70%);
-    mask-image: linear-gradient(250deg, #000 20%, transparent 70%);
+    height: 118%;
+    width: auto;
+    max-width: none;
+    opacity: 0.95;
+    -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 52%);
+    mask-image: linear-gradient(90deg, transparent 18%, #000 52%);
   }
-  .ring::before {
+  /* Velo del color de fondo bajo el texto: la cinta se desvanece antes de llegar a las letras. */
+  .hero-bg::after {
     content: "";
     position: absolute;
-    inset: 16%;
-    border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--coral) 12%, transparent);
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 85%, transparent) 34%,
+      transparent 64%
+    );
+  }
+  :global(:root[data-theme="light"]) .hero-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        60% 80% at 92% 70%,
+        color-mix(in srgb, var(--purple) 38%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        45% 60% at 70% 100%,
+        color-mix(in srgb, var(--purple-glow) 30%, transparent),
+        transparent 70%
+      );
   }
 
   h1 {
     font-size: clamp(40px, 5.2vw, 74px);
     line-height: 1.04;
     letter-spacing: -0.04em;
-    max-width: 26ch; /* la frase más larga (38 caracteres con "Tu pyme,") cabe en dos líneas */
-    min-height: 2.08em; /* reserva 2 líneas: la frase rota sin mover el resto */
+    max-width: 16ch; /* columna angosta: el texto se queda a la izquierda, lejos de la cinta (la frase más larga cabe en tres líneas) */
+    min-height: 3.12em; /* reserva 3 líneas: la frase rota sin mover el resto */
     text-wrap: initial; /* balance rompe la reserva de líneas con la frase rotativa */
   }
   .rot {
@@ -168,13 +189,13 @@ const ROTATION_MS = 4000;
 
   /* Pie del hero: apoyo a la izquierda, botones a la derecha, sobre la misma línea base. */
   .hero-foot {
-    margin-top: 40px;
+    margin-top: 32px;
     display: grid;
-    grid-template-columns: minmax(0, 52ch) auto;
-    gap: 24px 64px;
-    align-items: end;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
   .lead {
+    max-width: 40ch;
     font-size: 19px;
     color: var(--n-400);
   }
@@ -184,13 +205,11 @@ const ROTATION_MS = 4000;
     gap: 14px;
   }
 
-  @media (max-width: 1279px) {
-    .hero-foot {
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-  }
   @media (max-width: 1023px) {
+    .ribbon {
+      opacity: 0.4;
+      right: -34vw;
+    }
     .hero {
       padding: 56px 0 80px;
       min-height: 0;
@@ -202,10 +221,14 @@ const ROTATION_MS = 4000;
   }
   @media (max-width: 767px) {
     h1 {
+      max-width: none;
       min-height: 3.12em;
     } /* en móvil la frase más larga ocupa tres líneas */
-    .ring {
-      display: none;
+    .ribbon {
+      height: 70%;
+      right: -40vw;
+      top: 62%;
+      opacity: 0.45;
     }
     .orb-a {
       right: -30vw;
@@ -248,14 +271,6 @@ const ROTATION_MS = 4000;
       }
       to {
         transform: translate3d(8%, -6%, 0) scale(1.1);
-      }
-    }
-    .ring {
-      animation: ring-spin 90s linear infinite;
-    }
-    @keyframes ring-spin {
-      to {
-        rotate: 360deg;
       }
     }
   }

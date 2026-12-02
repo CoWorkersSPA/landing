@@ -38,20 +38,20 @@ Orden de secciones en `index.astro`, de arriba a abajo:
 
 ## Dirección de diseño
 
-Sistema **Nocturne** (`UI Palette Coworkers.cl.pdf`). El **oscuro es el tema de marca y el predeterminado** (brief de identidad, estrategia sección 06). Desde el 23 de septiembre de 2026 existe además un **tema claro** como variante, por decisión del equipo; la estrategia todavía dice "sin modo claro", así que conviene actualizarla o revertir esto.
+Identidad del **manual de marca del diseñador** (`coworkers.pdf`, diciembre de 2026), sobre el sistema Nocturne. El **oscuro es el tema de marca y el predeterminado** (brief de identidad, estrategia sección 06). Desde el 23 de septiembre de 2026 existe además un **tema claro** como variante, por decisión del equipo; la estrategia todavía dice "sin modo claro", así que conviene actualizarla o revertir esto.
 
 - El tema vive en `data-theme` sobre `<html>` (`dark` o `light`). Un script en línea de `Layout.astro` lo fija antes del primer pintado: primero la elección guardada (`localStorage` `cw-theme`), si no la del sistema. Sin JavaScript queda el oscuro.
 - El cambio lo hace `ui/ThemeToggle.astro`, montado en el header. Si el visitante no ha elegido, sigue en vivo los cambios del sistema.
-- **Las rampas (`--n-*`, `--a-*`, `--coral-*`) significan contraste contra el fondo, no claridad absoluta**: 100 es siempre lo más contrastado (texto) y 900 lo más cercano al fondo. El tema claro solo invierte sus valores, por eso los componentes no necesitan saber en qué tema están y casi nunca hace falta una regla `[data-theme="light"]`.
+- **Las rampas (`--n-*`, `--a-*`) significan contraste contra el fondo, no claridad absoluta**: 100 es siempre lo más contrastado (texto) y 900 lo más cercano al fondo. El tema claro solo invierte sus valores, por eso los componentes no necesitan saber en qué tema están y casi nunca hace falta una regla `[data-theme="light"]`.
 - Al agregar un color: token en los dos bloques de `:root`, nunca un hex suelto en un componente (el wordmark lo hacía y se corrigió).
 - Lo que sí necesita regla propia por tema: mezclas que dependen de la dirección de la luz (`.lighten` pasa a `multiply`, el grano pasa a `multiply` con ruido oscuro, el baño de color de `Team` pasa a `multiply`).
 - Contraste verificado en claro: cuerpo 9,9:1, secundario 6,6:1, pie 5,0:1, botones 7,4:1, banda 7,9:1. Los hairlines (`--n-700`) quedan en 2,2:1, la misma sutileza que en oscuro.
 
-- Fondo `#161826`, texto `#e9e9ed`, un solo acento blurple `#9184d9` usado como línea, marca y resplandor, nunca como relleno grande. Rampas neutra y de acento 100–900 en `global.css`.
-- Una sola banda saturada por página (`#262a60`, la de "Nos llaman cuando"). El resto de los fondos se mantiene desaturado.
-- Paleta índigo + coral con el violeta como marca (proporción 60-30-10). El índigo (`--section`, `--section-ghost`) es la atmósfera: domina las luces de fondo. `--accent` violeta es marca y acción (nav, botones, íconos, palabras destacadas). `--coral` `#d1746a` es el único secundario y la luz cálida de la página: resplandores de cada sección, la línea y puntos de "Cómo trabajamos", la tarjeta de Central, el contador de la banda. Nunca en botones de contorno ni en títulos. Siempre plano, sin degradados ni halos.
-- Inter, peso 500 en títulos; la jerarquía es por tamaño y espacio, no por peso.
-- Botones de contorno (borde en acento), nunca rellenos. Radio 8px en botones, 14px en imágenes; nada más redondeado.
+- Cuatro colores de marca: Dark Blue `#12141e` (fondo), White `#e9e9ed` (texto), Light Purple `#8f84d3` (`--accent`) y Purple `#522f9d` (`--section`, la banda). Dos gradientes de marca: `--grad-1` (blanco a Purple) y `--grad-2` (Dark Blue a Purple). En claro, el fondo es el White de marca y el acento pasa a ser el Purple. No hay coral ni otro color cálido: la luz de la página es violeta (`--purple-glow`, `--purple-200/300/800`). La única excepción es `--error`, un rojo apagado reservado a estados de error del formulario.
+- Una sola banda saturada por página (Purple, la de "Nos llaman cuando", con el gradiente 2 en diagonal). El resto de los fondos se mantiene desaturado.
+- Magnetik (variable) es la tipografía del manual; mientras no exista el archivo de la fuente, el fallback es la del sistema. Peso 500 en títulos; la jerarquía es por tamaño y espacio. Antetítulos con tracking amplio (0,22em), en mayúsculas y peso ligero.
+- Esquinas de 10px (`--radius-ctl`, más cuadradas que la píldora del manual) en botones y campos; tarjetas e imágenes con `--radius-lg` (24px). Botón primario en cristal violeta (en claro, Purple sólido); el secundario (`ghost`) es solo contorno.
+- Cintas 3D del manual (`public/img/marca/*.webp`, con el negro convertido en transparencia) en el hero y en el cierre, vía `.ribbon`. Sobre claro se apagan y cada sección pone un degradado de reemplazo. No agregar más de dos usos.
 - Reglas que se desvanecen en los extremos (`.rule`) en vez de líneas que cortan.
 - Layouts asimétricos y alineados a la izquierda. Nada centrado salvo por decisión explícita.
 - Íconos: Phosphor (`ph ph-*`). No dibujar SVG a mano.
@@ -61,7 +61,7 @@ Sistema **Nocturne** (`UI Palette Coworkers.cl.pdf`). El **oscuro es el tema de 
 - La banda índigo se funde con el fondo por arriba y por abajo; no corta.
 - Apertura (`ui/Intro.astro`): telón índigo con grano y partículas que muestra el wordmark y se levanta (2,3 s). Se activa con `data-intro` en `<html>`, que un script inline de `Layout.astro` pone solo una vez por sesión (`sessionStorage`) y nunca con `prefers-reduced-motion`. Mientras está arriba, el hero espera; al retirarse entra en cascada.
 - Un solo momento cinematográfico: la banda "Fechas clave" (cifras fantasma en contorno que se desplazan con `animation-timeline: view()`, el 40 que cuenta al entrar y los días que faltan para el 15 de octubre calculados en el navegador). No repetir el recurso en otras secciones.
-- Movimiento: revelado al hacer scroll con `IntersectionObserver` (`.reveal` / `.in`, con desenfoque), titular rotativo en el hero, línea de pasos que se dibuja al aparecer, sección activa en el nav, spotlight que sigue al puntero en la tarjeta de Central (`pointermove`), hover con luz en botones, servicios y garantías, anillo que gira lento en el hero y una luz tenue que sigue al cursor en toda la página (`pointermove`, una actualización por frame). Todo respeta `prefers-reduced-motion` y se desactiva sin puntero fino (`hover: none`).
+- Movimiento: revelado al hacer scroll con `IntersectionObserver` (`.reveal` / `.in`, con desenfoque), titular rotativo en el hero, línea de pasos que se dibuja al aparecer, sección activa en el nav, spotlight que sigue al puntero en la tarjeta de Central (`pointermove`), hover con luz en botones, servicios y garantías, cinta 3D en el hero y una luz tenue que sigue al cursor en toda la página (`pointermove`, una actualización por frame). Todo respeta `prefers-reduced-motion` y se desactiva sin puntero fino (`hover: none`).
 - Máximo dos antetítulos (`Eyebrow`) en toda la página. Cero guiones largos. Cero puntos medios como separador en texto visible.
 
 ## Legibilidad para buscadores y asistentes de IA

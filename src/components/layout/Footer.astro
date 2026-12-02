@@ -65,12 +65,16 @@ const { hide = false } = Astro.props;
       </li>
     </ul>
   </div>
+
+  {/* Wordmark gigante, tenue y recortado por abajo (como el footer del portfolio). */}
+  <p class="giant" aria-hidden="true">coworkers</p>
 </footer>
 
 <style>
   .footer {
     position: relative;
-    padding: 0 0 48px;
+    overflow: hidden;
+    padding: 0;
     font-size: 14px;
     color: var(--n-500);
   }
@@ -89,6 +93,27 @@ const { hide = false } = Astro.props;
       color-mix(in srgb, var(--section-ghost) 26%, transparent),
       transparent 70%
     );
+  }
+  .giant {
+    margin: 40px 0 0;
+    text-align: center;
+    font-size: 23vw;
+    line-height: 0.82;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    /* se recorta por abajo y se funde con el fondo: gradiente de marca, blanco a Purple */
+    margin-bottom: -0.2em;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--a-400) 34%, transparent) 0%,
+      color-mix(in srgb, var(--purple) 8%, transparent) 85%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   .grid {
     display: grid;
