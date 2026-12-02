@@ -66,8 +66,9 @@ const { hide = false } = Astro.props;
     </ul>
   </div>
 
-  {/* Wordmark gigante, tenue y recortado por abajo (como el footer del portfolio). */}
-  <p class="giant" aria-hidden="true">coworkers</p>
+  {/* Wordmark gigante recortado por abajo (como el footer del portfolio). Es el SVG del logo usado
+      como máscara: conserva la forma exacta de las letras y la "x" propia de la marca. */}
+  <div class="giant" aria-hidden="true"></div>
 </footer>
 
 <style>
@@ -78,42 +79,21 @@ const { hide = false } = Astro.props;
     font-size: 14px;
     color: var(--n-500);
   }
-  .footer::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    width: 60vw;
-    height: 160px;
-    pointer-events: none;
-    z-index: -1;
-    background: radial-gradient(
-      60% 100% at 50% 100%,
-      color-mix(in srgb, var(--section-ghost) 26%, transparent),
-      transparent 70%
-    );
-  }
+  /* Plano, sin degradado ni resplandor. En oscuro, un gris sutil; en claro, el lila medio de la
+     rampa de acento. La forma sale del SVG del logo; el footer recorta el cuarto inferior con
+     overflow: hidden. */
   .giant {
-    margin: 40px 0 0;
-    text-align: center;
-    font-size: 23vw;
-    line-height: 0.82;
-    font-weight: 600;
-    letter-spacing: -0.05em;
-    white-space: nowrap;
+    width: calc(100% - var(--gutter) * 2);
+    margin: 40px auto -4.4vw;
+    aspect-ratio: 2231 / 413;
+    background-color: var(--n-800);
+    -webkit-mask: url("/coworkers_logo_vector.svg") center / contain no-repeat;
+    mask: url("/coworkers_logo_vector.svg") center / contain no-repeat;
     user-select: none;
     pointer-events: none;
-    /* se recorta por abajo y se funde con el fondo: gradiente de marca, blanco a Purple */
-    margin-bottom: -0.2em;
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--a-400) 34%, transparent) 0%,
-      color-mix(in srgb, var(--purple) 8%, transparent) 85%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  }
+  :global(:root[data-theme="light"]) .giant {
+    background-color: var(--a-500);
   }
   .grid {
     display: grid;
