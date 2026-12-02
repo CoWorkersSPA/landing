@@ -63,6 +63,7 @@ Identidad del **manual de marca del diseñador** (`coworkers.pdf`, diciembre de 
 - Un solo momento cinematográfico: la banda "Fechas clave" (cifras fantasma en contorno que se desplazan con `animation-timeline: view()`, el 40 que cuenta al entrar y los días que faltan para el 15 de octubre calculados en el navegador). No repetir el recurso en otras secciones.
 - Movimiento: revelado al hacer scroll con `IntersectionObserver` (`.reveal` / `.in`, con desenfoque), titular rotativo en el hero, línea de pasos que se dibuja al aparecer, sección activa en el nav, spotlight que sigue al puntero en la tarjeta de Central (`pointermove`), hover con luz en botones, servicios y garantías y cinta 3D en el hero. Todo respeta `prefers-reduced-motion` y se desactiva sin puntero fino (`hover: none`).
 - Máximo dos antetítulos (`Eyebrow`) en toda la página. Cero guiones largos. Cero puntos medios como separador en texto visible.
+- Los títulos (h1 a h3, incluido el titular rotativo del hero) no llevan punto final. Un punto que separa dos frases dentro del mismo título ("Ya está hecho. Empieza mañana") sí se conserva.
 
 ## Legibilidad para buscadores y asistentes de IA
 
