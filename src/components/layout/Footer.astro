@@ -83,8 +83,11 @@ const { hide = false } = Astro.props;
      rampa de acento. La forma sale del SVG del logo; el footer recorta el cuarto inferior con
      overflow: hidden. */
   .giant {
-    width: calc(100% - var(--gutter) * 2);
-    margin: 40px auto -4.4vw;
+    /* Mismo ancho que el resto del contenido (.container: 1200px menos sus márgenes), no de borde a
+       borde. El recorte de abajo (cerca del 4% del ancho) es proporcional al logo. */
+    --w: min(100vw - var(--gutter) * 2, var(--container) - var(--gutter) * 2);
+    width: var(--w);
+    margin: 40px auto calc(var(--w) * -0.041);
     aspect-ratio: 2231 / 413;
     background-color: var(--n-800);
     -webkit-mask: url("/coworkers_logo_vector.svg") center / contain no-repeat;
