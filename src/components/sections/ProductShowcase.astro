@@ -1,1059 +1,540 @@
 ---
 // src/components/sections/ProductShowcase.astro
-// "Así se ve": carrusel de capturas de lo que se instala. Cada lámina nombra el problema resuelto,
-// nunca la herramienta (ni en el texto ni en la captura: logos y nombres del motor se recortan).
+// "Así se ve Central": una sola captura enmarcada con pestañas. Pesa mucho menos que el
+// carrusel anterior: se carga solo la captura activa y el resto espera al clic. Al hacer clic en la
+// captura se abre ampliada. Muestra Central; lo a medida no se ilustra hasta que haya material real.
 //
-// Las capturas viven en public/img/productos/<archivo>. Una lámina sin su archivo no se publica:
-// en desarrollo se ve un marcador para saber qué falta; en el build se omite, y si no queda
-// ninguna, la sección completa desaparece. Una captura inventada sería una prueba falsa.
-// La lámina del dominio no es captura: se dibuja con los tokens de la página (`panel`), y muestra
-// nuestras propias direcciones como prueba de que usamos lo mismo que vendemos.
+// Las capturas viven en public/img/productos/<archivo>. Una pestaña sin su archivo no se publica:
+// en desarrollo sigue visible para notar qué falta; en el build se omite, y si no queda ninguna,
+// la sección completa desaparece. Una captura inventada sería una prueba falsa.
+// Las capturas usan datos de ejemplo y lo dicen en el texto. Ninguna muestra nombres de motores.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-// Solo direcciones que existen hoy: si una se apaga, sale de aquí.
-const domains = [
-  { sub: "", label: "Tu sitio", icon: "ph-globe-simple" },
-  { sub: "correo.", label: "Correo", icon: "ph-envelope-simple" },
-  { sub: "nube.", label: "Archivos", icon: "ph-cloud" },
-  { sub: "contabilidad.", label: "Ventas y contabilidad", icon: "ph-squares-four" },
-  { sub: "acceso.", label: "Una sola clave", icon: "ph-key" },
-];
-
-type Slide = {
-  icon: string;
-  title: string;
+type Tab = {
+  file: string;
+  label: string;
   description: string;
-} & ({ file: string; panel?: never } | { panel: "domains"; file?: never });
+  alt: string;
+};
 
-const slides: Slide[] = [
+// De más a menos importante: cobrar es lo que más duele (ver "Nos llaman cuando").
+const tabs: Tab[] = [
   {
-    file: "correo.webp",
-    icon: "ph-envelope-simple",
-    title: "Correo con el nombre de tu empresa",
+    file: "central-cobros.webp",
+    label: "Cobros y contabilidad",
     description:
-      "contacto@tuempresa.cl en vez de una cuenta gratuita, con tus contactos y en tu propio servidor.",
+      "Lo que te deben, lo que debes y el IVA a pagar, a la vista y sin planillas.",
+    alt: "Pantalla Resumen de Contabilidad en Central: caja, banco, IVA a pagar, por pagar y por cobrar, y la lista de últimos movimientos. Datos de ejemplo.",
   },
   {
-    panel: "domains",
-    icon: "ph-globe-simple",
-    title: "Todo con el nombre de tu empresa",
+    file: "central-proyectos.webp",
+    label: "Proyectos y presupuesto",
     description:
-      "Tu sitio, tu correo, tu nube y tu sistema bajo tu propio dominio, configurado para que tus correos no caigan en spam. Así funciona el nuestro.",
+      "Tareas por etapa, con responsable, fecha y monto. Sabes qué está listo y cuánto cuesta.",
+    alt: "Tablero de un proyecto en Central, con las tareas en cuatro columnas (por hacer, en curso, en revisión y hecha), cada una con responsable, fecha y monto. Datos de ejemplo.",
   },
   {
-    file: "nube.webp",
-    icon: "ph-cloud",
-    title: "Tus archivos, en una nube que es tuya",
+    file: "central-correo.webp",
+    label: "Correo de tu empresa",
+    description:
+      "Tu bandeja con el nombre de tu empresa, en tu propio servidor y con tus contactos.",
+    alt: "Bandeja de entrada del correo en Central, con la lista de mensajes, remitentes y fechas. Datos de ejemplo.",
+  },
+  {
+    file: "central-nube.webp",
+    label: "Archivos en tu nube",
     description:
       "Carpetas por área y permisos por persona. Compartes un enlace en vez de mandar el archivo por WhatsApp.",
+    alt: "Pantalla Mis archivos de la nube de Central, con carpetas y documentos, su fecha de modificación y su tamaño. Datos de ejemplo.",
   },
   {
-    file: "acceso.webp",
-    icon: "ph-key",
-    title: "Una sola clave para todo",
+    file: "central-accesos.webp",
+    label: "Accesos y personas",
     description:
-      "Correo, nube y sistema con el mismo acceso. Si alguien deja la empresa, se le cierra todo de una vez.",
-  },
-  {
-    file: "gestion.webp",
-    icon: "ph-squares-four",
-    title: "Ventas, bodega y contabilidad en un sistema",
-    description:
-      "Cada área tiene su espacio y todo se conecta: lo que vendes descuenta de la bodega y queda en la contabilidad. Sin planillas que no cuadran.",
-  },
-  {
-    file: "cobranza.webp",
-    icon: "ph-bell-ringing",
-    title: "La cobranza que recuerda sola",
-    description:
-      "Tu cliente recibe el aviso antes de que venza la factura, con el monto y cómo pagar. Si se atrasa, el recordatorio sigue solo.",
-  },
-  {
-    file: "cotizacion.webp",
-    icon: "ph-file-text",
-    title: "Cotizaciones con tu logo, listas para enviar",
-    description:
-      "Productos, precios, despacho e IVA en un documento claro, con fecha de validez. Tu cliente sabe qué paga y hasta cuándo.",
+      "Quién entra a qué, con grupos y permisos. Si alguien deja la empresa, se le cierra todo de una vez.",
+    alt: "Consola de Central con la lista de personas registradas, sus grupos y las acciones disponibles para cada una. Datos de ejemplo.",
   },
 ];
 
 const dir = join(process.cwd(), "public/img/productos");
-const visible = slides
-  .map((s) => ({ ...s, ready: s.panel ? true : existsSync(join(dir, s.file)) }))
-  .filter((s) => s.ready || import.meta.env.DEV);
-
-// Carrusel infinito: la pista lleva tres copias (antes, real, después). Las copias son solo
-// imagen (aria-hidden + inert); al terminar cada transición el script salta sin animación a la
-// lámina real equivalente, así nunca se llega a un borde.
-const copies = [-1, 0, 1].flatMap((copy) =>
-  visible.map((s, i) => ({ ...s, i, clone: copy !== 0 })),
+const visible = tabs.filter(
+  (t) => existsSync(join(dir, t.file)) || import.meta.env.DEV,
 );
 ---
 
 {
   visible.length > 0 && (
-    <section class="section showcase" id="asi-se-ve" aria-roledescription="carrusel">
+    <section class="section showcase" id="asi-se-ve">
       <span class="glow" aria-hidden="true" />
       <div class="container">
-        <div class="head">
-          <h2 class="section-title reveal">
-            Así se ve lo que <span class="text-glow">instalamos</span>.
-          </h2>
-          <div class="controls reveal" data-delay="1">
-            <button type="button" class="nav play" aria-label="Pausar avance automático" aria-pressed="false">
-              <i class="ph ph-pause" aria-hidden="true" />
-            </button>
-            <button type="button" class="nav" data-dir="-1" aria-label="Anterior">
-              <i class="ph ph-arrow-left" aria-hidden="true" />
-            </button>
-            <button type="button" class="nav" data-dir="1" aria-label="Siguiente">
-              <i class="ph ph-arrow-right" aria-hidden="true" />
-            </button>
+        <div class="grid">
+          <div class="side">
+            <h2 class="section-title reveal">
+              Así se ve <span class="text-glow">Central</span>.
+            </h2>
+            <p class="intro reveal" data-delay="1">
+              Pantallas que se entienden el primer día, con tu logo y tus datos.
+              Las capturas usan datos de ejemplo.
+            </p>
+
+            <div class="tabs reveal" data-delay="2" role="tablist" aria-label="Pantallas de Central">
+              {visible.map((t, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  class="tab"
+                  id={`tab-${i}`}
+                  aria-controls={`panel-${i}`}
+                  aria-selected={i === 0 ? "true" : "false"}
+                  tabindex={i === 0 ? 0 : -1}
+                  data-desc={t.description}
+                >
+                  <span class="n">{i + 1}</span>
+                  <span>{t.label}</span>
+                </button>
+              ))}
+            </div>
+            <p class="desc" id="showcase-desc" aria-live="polite">
+              {visible[0].description}
+            </p>
+          </div>
+
+          <div class="stage reveal" data-delay="2">
+            <div class="panels">
+            {visible.map((t, i) => (
+              <div
+                role="tabpanel"
+                class="panel"
+                id={`panel-${i}`}
+                aria-labelledby={`tab-${i}`}
+                data-active={i === 0 ? "true" : "false"}
+                inert={i !== 0}
+              >
+                <button
+                  type="button"
+                  class="shot"
+                  data-full={`/img/productos/${t.file}`}
+                  data-alt={t.alt}
+                  aria-label={`Ampliar captura: ${t.label}`}
+                >
+                  <span class="bar" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  {/* Solo la primera lleva src: las demás se cargan al elegir la pestaña o al acercarse a ella. */}
+                  <img
+                    src={i === 0 ? `/img/productos/${t.file}` : undefined}
+                    data-src={`/img/productos/${t.file}`}
+                    alt={t.alt}
+                    width="2000"
+                    height="1250"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              </div>
+            ))}
+            </div>
+            <p class="meta">
+              <span>Clic en la captura para verla grande</span>
+              <span id="showcase-count" aria-hidden="true">
+                1 / {visible.length}
+              </span>
+            </p>
           </div>
         </div>
       </div>
 
-      <div class="viewport reveal" data-delay="1">
-      <ol class="track" tabindex="0" aria-label="Capturas de pantalla" aria-live="off">
-        {copies.map((s) => (
-          <li
-            class="slide"
-            data-real={s.i}
-            aria-hidden={s.clone ? "true" : undefined}
-            inert={s.clone}
-            aria-roledescription={s.clone ? undefined : "lámina"}
-            aria-label={s.clone ? undefined : `${s.i + 1} de ${visible.length}: ${s.title}`}
-          >
-            <figure>
-              {s.panel === "domains" ? (
-                <div class="domains">
-                  <ul>
-                    {domains.map((d, j) => (
-                      <li style={`--j: ${j}`}>
-                        <i class="ph ph-lock-simple lock" aria-hidden="true" />
-                        <span class="host">
-                          <span class="sub">{d.sub}</span>coworkers.cl
-                        </span>
-                        <span class="what">
-                          <i class={`ph ${d.icon}`} aria-hidden="true" />
-                          {d.label}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : s.ready ? (
-                <img
-                  src={`/img/productos/${s.file}`}
-                  width="2000"
-                  height="1066"
-                  alt={s.title}
-                  loading="lazy"
-                  decoding="async"
-                  draggable="false"
-                />
-              ) : (
-                <div class="pending">
-                  <span class="icon-tile" aria-hidden="true">
-                    <i class={`ph ${s.icon}`} />
-                  </span>
-                  <code>public/img/productos/{s.file}</code>
-                </div>
-              )}
-              <figcaption>
-                <h3>{s.title}</h3>
-                <p>{s.description}</p>
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ol>
-      </div>
-
-      <div class="container">
-        <div class="dots" role="tablist" aria-label="Elegir captura">
-          {visible.map((s, i) => (
-            <button
-              type="button"
-              role="tab"
-              aria-label={s.title}
-              aria-selected={i === 0 ? "true" : "false"}
-              data-index={i}
-            >
-              {i === 0 && <span class="progress-fill" aria-hidden="true" />}
-            </button>
-          ))}
-        </div>
-      </div>
-
-    <dialog class="lightbox" aria-label="Vista ampliada">
-      <button
-        type="button"
-        class="lightbox-close"
-        aria-label="Cerrar vista ampliada"
-      >
-        <i class="ph ph-x" aria-hidden="true" />
-      </button>
-      <button type="button" class="lightbox-nav prev" data-step="-1" aria-label="Anterior">
-        <i class="ph ph-arrow-left" aria-hidden="true" />
-      </button>
-      <button type="button" class="lightbox-nav next" data-step="1" aria-label="Siguiente">
-        <i class="ph ph-arrow-right" aria-hidden="true" />
-      </button>
-      <div class="lightbox-content"></div>
-    </dialog>
+      <dialog class="lightbox" id="showcase-lightbox" aria-label="Captura ampliada">
+        <button type="button" class="close" aria-label="Cerrar">
+          <i class="ph ph-x" aria-hidden="true" />
+        </button>
+        <img src="" alt="" />
+      </dialog>
     </section>
   )
 }
 
 <style>
   .showcase {
+    position: relative;
     overflow: hidden;
+    padding-block: 72px 80px;
   }
   .glow {
     position: absolute;
-    left: -10%;
-    top: 30%;
-    width: 60%;
-    height: 60%;
+    right: -12%;
+    top: 50%;
+    translate: 0 -50%;
+    width: 46vw;
+    height: min(46vw, 100%);
+    max-width: 720px;
+    max-height: 720px;
+    border-radius: 50%;
     pointer-events: none;
-    background: radial-gradient(closest-side, var(--glow-i), transparent);
-    filter: blur(40px);
+    z-index: -1;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--purple-glow) 18%, transparent) 0%,
+      color-mix(in srgb, var(--purple-glow) 9%, transparent) 42%,
+      color-mix(in srgb, var(--purple-glow) 3%, transparent) 70%,
+      transparent 100%
+    );
   }
-  .head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-  }
-  .controls {
-    display: flex;
-    gap: 10px;
-    flex: none;
-  }
-  .nav {
+  .grid {
     display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 40px;
+    align-items: center;
+  }
+  h2 {
+    max-width: 14ch;
+  }
+  .intro {
+    margin-top: 14px;
+    max-width: 38ch;
+    color: var(--n-400);
+    font-size: 16px;
+  }
+
+  .tabs {
+    margin-top: 26px;
+    display: grid;
+    gap: 8px;
+  }
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
     border-radius: var(--radius);
-    border: 1px solid var(--n-700);
+    border: 1px solid var(--divider);
     background: transparent;
-    color: var(--n-300);
-    font-size: 18px;
+    color: var(--n-400);
+    font: 500 15px/1.2 var(--font);
+    text-align: left;
     cursor: pointer;
     transition:
       border-color 0.3s var(--ease),
-      color 0.3s var(--ease),
-      background-color 0.3s var(--ease);
+      background-color 0.3s var(--ease),
+      color 0.3s var(--ease);
   }
-  .nav:hover:not(:disabled) {
-    border-color: var(--accent);
+  .tab .n {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--n-500);
+    background: color-mix(in srgb, var(--n-500) 14%, transparent);
+    transition: inherit;
+  }
+  .tab:hover {
+    color: var(--text);
+    border-color: var(--n-600);
+  }
+  .tab[aria-selected="true"] {
     color: var(--a-200);
-    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 75%, transparent);
+    background: color-mix(in srgb, var(--purple) 26%, transparent);
   }
-  .nav:disabled {
-    opacity: 0.35;
-    cursor: default;
+  .tab[aria-selected="true"] .n {
+    color: var(--a-100);
+    background: color-mix(in srgb, var(--accent) 40%, transparent);
   }
-
-  /* La pista arranca alineada con el contenedor y deja asomar la lámina siguiente. Se mueve con
-     transform (no con scroll): así flechas, puntos y arrastre comparten un solo estado. */
-  .viewport {
-    margin-top: 40px;
-  }
-  .track {
-    --inset: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
-    --w: min(72vw, 760px);
-    --gap: 28px;
-    list-style: none;
-    margin: 0;
-    padding: 8px var(--inset) 24px;
-    display: flex;
-    gap: var(--gap);
-    transform: translate3d(var(--x, 0px), 0, 0);
-    transition: transform 0.7s var(--ease);
-    touch-action: pan-y;
-    cursor: grab;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-  .track.dragging {
-    cursor: grabbing;
-    transition: none;
-  }
-  /* Salto invisible de una copia a la lámina real: sin ninguna transición. */
-  .track.jump,
-  .track.jump .slide,
-  .track.jump .domains li {
-    transition: none !important;
-  }
-  .track:focus-visible {
-    outline-offset: -2px;
-  }
-  /* Las láminas fuera de foco se achican y se apagan; la activa queda a tamaño completo. */
-  .slide {
-    flex: 0 0 var(--w);
-    opacity: 0.4;
-    transform: scale(0.86);
-    transform-origin: center 40%;
-    transition:
-      opacity 0.6s var(--ease),
-      transform 0.7s var(--ease);
-  }
-  .slide.is-active {
-    opacity: 1;
-    transform: none;
-  }
-  figure {
-    margin: 0;
-  }
-  figure img,
-  .pending {
-    width: 100%;
-    aspect-ratio: 15 / 8;
-    object-fit: cover;
-    object-position: top center;
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--shadow-lg);
-  }
-  /* Lámina del dominio: una dirección por servicio, el subdominio en acento. */
-  .domains {
-    width: 100%;
-    aspect-ratio: 15 / 8;
-    display: grid;
-    align-content: center;
-    padding: clamp(20px, 5%, 56px);
-    border-radius: var(--radius-lg);
-    background:
-      radial-gradient(60% 80% at 100% 0%, var(--glow-a), transparent 70%),
-      var(--surface);
-    box-shadow: var(--shadow-lg);
-  }
-  .domains ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .domains li {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 14px;
-    padding: clamp(8px, 1.6vw, 15px) 0;
-    border-bottom: 1px solid var(--divider);
-    font-size: clamp(14px, 1.9vw, 22px);
-  }
-  .domains li:last-child {
-    border-bottom: 0;
-  }
-  .lock {
-    color: var(--n-500);
-    font-size: 0.85em;
-  }
-  .host {
-    color: var(--n-300);
-    letter-spacing: -0.01em;
-    overflow-wrap: anywhere;
-  }
-  .sub {
-    color: var(--a-300);
-  }
-  .domains .what {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--n-500);
-    font-size: 0.68em;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    /* Fuera de foco las direcciones siguen a la vista, solo más tenues; al entrar se encienden en cascada. */
-    .domains li {
-      opacity: 0.55;
-      transform: translateX(-8px);
-      transition:
-        opacity 0.6s var(--ease),
-        transform 0.6s var(--ease);
-      transition-delay: calc(var(--j) * 90ms);
-    }
-    .slide.is-active .domains li {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @media (max-width: 767px) {
-    .domains .what {
-      display: none;
-    }
-  }
-
-  .pending {
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: 16px;
-    color: var(--n-500);
-    border: 1px dashed var(--n-700);
-    font-size: 13px;
-  }
-  figcaption {
-    margin-top: 22px;
-    max-width: 56ch;
-  }
-  figcaption h3 {
-    font-size: 22px;
-    margin-bottom: 8px;
-  }
-  figcaption p {
+  .desc {
+    margin-top: 18px;
+    min-height: 3.2em;
+    max-width: 38ch;
+    font-size: 15px;
     color: var(--n-400);
   }
 
-  .dots {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
+  .stage {
+    min-width: 0;
   }
-  .dots button {
-    position: relative;
-    width: 28px;
-    height: 4px;
+  /* Fundido cruzado: todos los paneles ocupan la misma celda y solo cambia cuál se ve. Sale rápido
+     y entra con un leve desenfoque y un ascenso, para que se lea como un cambio de pantalla. */
+  .stage .panels {
+    display: grid;
+  }
+  .panel {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px) scale(0.985);
+    filter: blur(6px);
+    transition:
+      opacity 0.3s var(--ease),
+      transform 0.3s var(--ease),
+      filter 0.3s var(--ease),
+      visibility 0s linear 0.3s;
+  }
+  .panel[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    filter: none;
+    transition:
+      opacity 0.7s var(--ease) 0.12s,
+      transform 0.7s var(--ease) 0.12s,
+      filter 0.7s var(--ease) 0.12s,
+      visibility 0s;
+  }
+  .desc.swap {
+    animation: desc-in 0.5s var(--ease);
+  }
+  @keyframes desc-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  .shot {
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-lg);
+    background: var(--ink);
+    box-shadow: var(--shadow-lg);
+    cursor: zoom-in;
+    transition:
+      transform 0.5s var(--ease),
+      box-shadow 0.5s var(--ease);
+  }
+  .shot:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+  }
+  .bar {
+    display: flex;
+    gap: 7px;
+    padding: 12px 16px;
+    background: var(--ink-2);
+    border-bottom: 1px solid color-mix(in srgb, var(--paper) 8%, transparent);
+  }
+  .bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ink-3);
+  }
+  .bar i:first-child {
+    background: var(--accent);
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .meta {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--n-500);
+  }
+
+  .lightbox {
+    width: min(96vw, 1500px);
+    max-height: 94vh;
     padding: 0;
     border: 0;
-    border-radius: 2px;
-    background: var(--n-800);
-    cursor: pointer;
-    transition:
-      background-color 0.4s var(--ease),
-      width 0.4s var(--ease);
-  }
-  /* Área de toque ampliada sin engordar la barra. */
-  .dots button::before {
-    content: "";
-    position: absolute;
-    inset: -12px -2px;
-  }
-  .dots button[aria-selected="true"] {
-    width: 64px;
+    border-radius: var(--radius-lg);
+    background: var(--ink);
     overflow: hidden;
-    background: var(--n-700);
+  }
+  .lightbox[open] {
+    display: block;
+  }
+  .lightbox::backdrop {
+    background: rgb(5 6 12 / 82%);
+    backdrop-filter: blur(6px);
+  }
+  .lightbox img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 94vh;
+    object-fit: contain;
+  }
+  .close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--ink) 78%, transparent);
+    color: var(--paper);
+    font-size: 20px;
+    cursor: pointer;
   }
 
-  @media (max-width: 767px) {
-    .nav[data-dir] {
+  @media (max-width: 1023px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    /* Fila deslizable: el borde derecho se desvanece para avisar que hay más pestañas. */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+      mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    }
+    .tabs::-webkit-scrollbar {
       display: none;
     }
-    .track {
-      --w: 86vw;
-      --gap: 16px;
+    .tab {
+      width: auto;
+      flex: none;
+      white-space: nowrap;
+    }
+    .desc {
+      min-height: 0;
+    }
+  }
+  /* En móvil la captura ampliada se desplaza en vez de encogerse: a 375px de ancho no se leería. */
+  @media (max-width: 767px) {
+    .lightbox {
+      width: 100vw;
+      max-width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      overflow: auto;
+    }
+    .lightbox img {
+      width: 1100px;
+      max-width: none;
+      max-height: none;
+    }
+    .close {
+      position: fixed;
+    }
+  }
+  @media (hover: none) {
+    .shot:hover {
+      transform: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .track,
-    .slide,
-    .dots button {
+    .shot,
+    .tab,
+    .panel,
+    .panel[data-active="true"] {
       transition: none;
+      filter: none;
+      transform: none;
+    }
+    .desc.swap {
+      animation: none;
+    }
+    .shot:hover {
+      transform: none;
     }
   }
-
-  /* El progreso vive dentro del punto activo: se llena hasta el siguiente avance. */
-  .progress-fill {
-    position: absolute;
-    inset: 0;
-    display: block;
-    background: var(--accent);
-    border-radius: inherit;
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 5s linear;
-  }
-  
-  @media (prefers-reduced-motion: reduce) {
-    .progress-fill {
-      transition: none;
-    }
-  }
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  margin: 0;
-  padding: clamp(20px, 5vw, 64px);
-  border: 0;
-  background: transparent;
-  color: var(--n-100);
-  overflow: auto;
-
-  /* El telón es negro en los dos temas, así que el texto y los controles se quedan con los valores
-     del tema oscuro: con los del claro, el título y la descripción se funden con el fondo. */
-  --n-100: #f3f5fe;
-  --n-400: #b2b6ca;
-  --n-700: #595d6c;
-  --a-200: #e7e5fe;
-  --surface: #232532;
-  --text: #e9e9ed;
-}
-
-.lightbox[open] {
-  display: grid;
-  place-items: center;
-}
-
-.lightbox::backdrop {
-  background: rgb(0 0 0 / 82%);
-  backdrop-filter: blur(8px);
-}
-
-.lightbox-content {
-  width: 100%;
-  max-width: 1400px;
-  margin: auto;
-}
-
-.lightbox-content figure {
-  width: 100%;
-}
-
-.lightbox-content img,
-.lightbox-content .domains {
-  width: 100%;
-  max-height: 78vh;
-  aspect-ratio: auto;
-  object-fit: contain;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-}
-
-.lightbox-content img {
-  display: block;
-  height: auto;
-  margin-inline: auto;
-}
-
-/* El clon no cuelga de .slide.is-active: sin esto las direcciones quedarían tenues y desplazadas. */
-.lightbox-content .domains li {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-.lightbox-content figcaption {
-  max-width: 70ch;
-  margin: 24px auto 0;
-}
-
-.lightbox-content figcaption h3 {
-  font-size: clamp(20px, 3vw, 28px);
-}
-
-.lightbox-content figcaption p {
-  font-size: 16px;
-}
-
-.lightbox-close {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--n-700);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--n-100);
-  font-size: 20px;
-  cursor: pointer;
-}
-
-.lightbox-nav {
-  position: fixed;
-  top: 50%;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-top: -24px;
-  border: 1px solid var(--n-700);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--n-100);
-  font-size: 18px;
-  cursor: pointer;
-  transition:
-    border-color 0.3s var(--ease),
-    color 0.3s var(--ease);
-}
-
-.lightbox-nav.prev {
-  left: 20px;
-}
-
-.lightbox-nav.next {
-  right: 20px;
-}
-
-.lightbox-nav:hover {
-  border-color: var(--accent);
-  color: var(--a-200);
-}
-
-.lightbox-close:hover,
-.lightbox-close:focus-visible {
-  border-color: var(--accent);
-  color: var(--a-200);
-}
-
-.slide:not([inert]) {
-  cursor: zoom-in;
-}
-
-.lightbox[open] {
-  cursor: zoom-out;
-}
-
-@media (max-width: 767px) {
-  .lightbox {
-    padding: 64px 16px 24px;
-  }
-
-  /* En móvil las flechas bajan junto al texto para no tapar la captura. */
-  .lightbox-nav {
-    top: auto;
-    bottom: 20px;
-    margin-top: 0;
-  }
-
-  .lightbox-content img,
-  .lightbox-content .domains {
-    max-height: 65vh;
-  }
-}
 </style>
 
-
 <script>
-  const root = document.querySelector<HTMLElement>("#asi-se-ve");
-
+  const root = document.getElementById("asi-se-ve");
   if (root) {
-    const track = root.querySelector<HTMLElement>(".track")!;
-    const slides = [...track.querySelectorAll<HTMLElement>(".slide")];
-    const dots = [...root.querySelectorAll<HTMLButtonElement>(".dots button")];
-    const playBtn = root.querySelector<HTMLButtonElement>(".play")!;
-    const progressFill = root.querySelector<HTMLElement>(".progress-fill")!;
-    const lightbox = root.querySelector<HTMLDialogElement>(".lightbox")!;
-    const lightboxContent =
-      lightbox.querySelector<HTMLElement>(".lightbox-content")!;
-    const lightboxClose =
-      lightbox.querySelector<HTMLButtonElement>(".lightbox-close")!;
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>(".tab"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>(".panel"));
+    const desc = document.getElementById("showcase-desc");
+    const count = document.getElementById("showcase-count");
 
-    const n = dots.length;
-    const DELAY = 5000;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    let pos = n;
-    let step = 0;
-    let startX = 0;
-    let dx = 0;
-    let dragging = false;
-    let visible = false;
-    let paused = false;
-    let lightboxOpen = false;
-    let timer = 0;
-    let clickBlocked = false;
-    let hovering = false;
-
-    // Quien pide menos movimiento no recibe avance automático.
-    const canRun = () =>
-      !reduce &&
-      !paused &&
-      !lightboxOpen &&
-      !dragging &&
-      !hovering &&
-      visible &&
-      !document.hidden;
-
-    const measure = () => {
-      if (slides.length < 2) return;
-      step = slides[1].offsetLeft - slides[0].offsetLeft;
+    // Carga la captura de una pestaña (solo la primera viene con src).
+    const load = (i: number) => {
+      const img = panels[i]?.querySelector<HTMLImageElement>("img[data-src]");
+      if (img && !img.getAttribute("src")) img.src = img.dataset.src ?? "";
     };
 
-    const offset = (extra = 0) => {
-      track.style.setProperty("--x", `${-pos * step + extra}px`);
-    };
-
-    const paint = () => {
-      const real = ((pos % n) + n) % n;
-
-      slides.forEach((slide, j) => {
-        slide.classList.toggle("is-active", j === pos);
+    const select = (i: number, focus = false) => {
+      load(i);
+      tabs.forEach((t, k) => {
+        const on = k === i;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[k].dataset.active = String(on);
+        panels[k].inert = !on;
       });
-
-      dots.forEach((dot, j) => {
-        dot.setAttribute("aria-selected", String(j === real));
-      });
-
-      dots[real].appendChild(progressFill);
-    };
-
-    // Salta de las copias auxiliares a la copia central sin animación.
-    const normalize = () => {
-      if (pos >= n && pos < 2 * n) return;
-
-      pos = ((pos % n) + n) % n + n;
-
-      track.classList.add("jump");
-      offset();
-      paint();
-
-      void track.offsetWidth;
-      track.classList.remove("jump");
-    };
-
-    // Gestiona el avance automático y la barra de progreso. Una pausa (hover, pausa manual,
-    // pestaña oculta) congela la barra y el tiempo restante; solo un cambio de lámina la reinicia.
-    let startedAt = 0;
-    let remaining = DELAY;
-    let running = false;
-
-    const freeze = () => {
-      if (!running) return;
-
-      running = false;
-      window.clearTimeout(timer);
-      remaining = Math.max(0, remaining - (performance.now() - startedAt));
-
-      const current = getComputedStyle(progressFill).transform;
-      progressFill.style.transition = "none";
-      progressFill.style.transform = current;
-    };
-
-    const schedule = (fresh = true) => {
-      freeze();
-
-      if (fresh) {
-        remaining = DELAY;
-        progressFill.style.transition = "none";
-        progressFill.style.transform = "scaleX(0)";
+      if (desc) {
+        desc.textContent = tabs[i].dataset.desc ?? "";
+        desc.classList.remove("swap");
+        void desc.offsetWidth; // reinicia la animación
+        desc.classList.add("swap");
       }
-
-      if (!canRun()) return;
-
-      running = true;
-      startedAt = performance.now();
-
-      void progressFill.offsetWidth;
-      progressFill.style.transition = `transform ${remaining}ms linear`;
-
-      requestAnimationFrame(() => {
-        if (running) progressFill.style.transform = "scaleX(1)";
-      });
-
-      timer = window.setTimeout(() => go(pos + 1), remaining);
-    };
-
-    const go = (target: number) => {
-      if (n === 0) return;
-
-      normalize();
-      pos = target;
-      offset();
-      paint();
-
-      if (reduce) normalize();
-
-      schedule();
-    };
-
-    // Ampliación de la lámina activa.
-    const fillLightbox = (slide: HTMLElement) => {
-      const figure = slide.querySelector("figure");
-      if (!figure) return;
-
-      lightboxContent.replaceChildren(figure.cloneNode(true));
-
-      const image = lightboxContent.querySelector("img");
-      if (image) {
-        image.removeAttribute("loading");
-        image.removeAttribute("width");
-        image.removeAttribute("height");
-      }
-    };
-
-    const openLightbox = (slide: HTMLElement) => {
-      if (lightboxOpen || slide.hasAttribute("inert")) return;
-
-      fillLightbox(slide);
-
-      lightboxOpen = true;
-      schedule();
-
-      lightbox.showModal();
-      lightboxClose.focus();
-    };
-
-    // Cambia de lámina dentro de la vista ampliada; el carrusel de fondo la sigue.
-    const stepLightbox = (dir: number) => {
-      go(pos + dir);
-      fillLightbox(slides[(((pos % n) + n) % n) + n]);
-    };
-
-    lightbox
-      .querySelectorAll<HTMLButtonElement>(".lightbox-nav")
-      .forEach((button) => {
-        button.addEventListener("click", (event) => {
-          event.stopPropagation();
-          stepLightbox(Number(button.dataset.step));
+      if (count) count.textContent = `${i + 1} / ${tabs.length}`;
+      // En la fila deslizable de móvil, la pestaña elegida se centra a la vista.
+      // (scrollTo sobre la fila, no scrollIntoView: este desplazaba también la página entera.)
+      const strip = tabs[i].parentElement;
+      if (strip && strip.scrollWidth > strip.clientWidth) {
+        strip.scrollTo({
+          left: tabs[i].offsetLeft - (strip.clientWidth - tabs[i].offsetWidth) / 2,
+          behavior: "smooth",
         });
-      });
-
-    lightbox.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-
-      event.preventDefault();
-      stepLightbox(event.key === "ArrowRight" ? 1 : -1);
-    });
-
-    const closeLightbox = () => {
-      if (!lightboxOpen) return;
-
-      lightboxOpen = false;
-      lightbox.close();
-      lightboxContent.replaceChildren();
-      track.focus({ preventScroll: true });
-
-      // Respeta la pausa manual del usuario.
-      schedule();
+      }
+      if (focus) tabs[i].focus();
     };
 
-    // Pausa mientras el puntero (fino) está sobre el carrusel o el foco está dentro.
-    const viewport = root.querySelector<HTMLElement>(".viewport")!;
-    viewport.addEventListener("pointerenter", (event) => {
-      if (event.pointerType !== "mouse") return;
-      hovering = true;
-      schedule(false);
-    });
-    viewport.addEventListener("pointerleave", () => {
-      if (!hovering) return;
-      hovering = false;
-      schedule(false);
-    });
-
-    // Botón de pausa/reanudación.
-    playBtn.addEventListener("click", () => {
-      paused = !paused;
-
-      playBtn.setAttribute("aria-pressed", String(paused));
-      playBtn.setAttribute(
-        "aria-label",
-        paused
-          ? "Reanudar avance automático"
-          : "Pausar avance automático",
-      );
-
-      playBtn.querySelector("i")!.className =
-        `ph ${paused ? "ph-play" : "ph-pause"}`;
-
-      track.setAttribute("aria-live", paused ? "polite" : "off");
-
-      schedule(false);
-    });
-
-    // Solo avanza mientras la sección está visible y la pestaña activa.
-    document.addEventListener("visibilitychange", () => schedule(false));
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        schedule(false);
-      },
-      { threshold: 0.4 },
-    );
-
-    observer.observe(root);
-
-    // Normaliza el carrusel al acabar la transición.
-    track.addEventListener("transitionend", (event) => {
-      if (
-        event.target === track &&
-        event.propertyName === "transform"
-      ) {
-        normalize();
-      }
-    });
-
-    // Flechas de navegación.
-    root
-      .querySelectorAll<HTMLButtonElement>(".nav[data-dir]")
-      .forEach((button) => {
-        button.addEventListener("click", () => {
-          go(pos + Number(button.dataset.dir));
-        });
-      });
-
-    // Indicadores inferiores.
-    dots.forEach((dot, i) => {
-      dot.addEventListener("click", () => go(n + i));
-    });
-
-    // Navegación por teclado.
-    track.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        if (slides[pos]) openLightbox(slides[pos]);
-        return;
-      }
-
-      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
-        return;
-      }
-
-      event.preventDefault();
-
-      go(pos + (event.key === "ArrowRight" ? 1 : -1));
-    });
-
-    // Arrastre con ratón o pantalla táctil.
-    // El arrastre empieza al superar 5 px: un clic simple no captura el puntero (si no, el
-    // click llegaría a la pista y no a la lámina) ni reinicia el avance automático.
-    let pressed = false;
-    let pointerId = 0;
-
-    track.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0 || lightboxOpen) return;
-
-      pressed = true;
-      pointerId = event.pointerId;
-      startX = event.clientX;
-      dx = 0;
-      clickBlocked = false;
-    });
-
-    track.addEventListener("pointermove", (event) => {
-      if (!pressed) return;
-
-      dx = event.clientX - startX;
-
-      if (!dragging) {
-        if (Math.abs(dx) <= 5) return;
-
-        normalize();
-        dragging = true;
-        clickBlocked = true;
-        track.setPointerCapture(pointerId);
-        track.classList.add("dragging");
-        schedule();
-      }
-
-      offset(dx);
-    });
-
-    const release = () => {
-      pressed = false;
-      if (!dragging) return;
-
-      const distance = dx;
-      const moved = Math.abs(distance) > Math.min(80, step * 0.15);
-
-      dragging = false;
-      track.classList.remove("dragging");
-
-      if (moved) {
-        go(
-          pos -
-            Math.sign(distance) *
-              Math.max(1, Math.round(Math.abs(distance) / step)),
-        );
-      } else {
-        offset();
-        schedule();
-      }
-
-      dx = 0;
-    };
-
-    track.addEventListener("pointerup", release);
-    track.addEventListener("pointercancel", release);
-
-    // Impide que el final de un arrastre abra accidentalmente una lámina.
-    track.addEventListener(
-      "click",
-      (event) => {
-        if (clickBlocked) {
-          event.preventDefault();
-          event.stopPropagation();
-          clickBlocked = false;
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      // Precarga al acercarse, para que el cambio no espere a la red.
+      t.addEventListener("pointerenter", () => load(i));
+      t.addEventListener("focus", () => load(i));
+      t.addEventListener("keydown", (e) => {
+        const keys: Record<string, number> = {
+          ArrowRight: 1,
+          ArrowDown: 1,
+          ArrowLeft: -1,
+          ArrowUp: -1,
+        };
+        if (e.key in keys) {
+          e.preventDefault();
+          select((i + keys[e.key] + tabs.length) % tabs.length, true);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          select(0, true);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          select(tabs.length - 1, true);
         }
-      },
-      true,
-    );
-
-    // Ampliar únicamente la lámina activa, nunca sus copias auxiliares.
-    slides.forEach((slide, j) => {
-      slide.addEventListener("click", () => {
-        if (clickBlocked || dragging || slide.hasAttribute("inert")) {
-          return;
-        }
-
-        // Una lámina vecina no se amplía: primero se trae al frente.
-        if (j !== pos) {
-          go(j);
-          return;
-        }
-
-        openLightbox(slide);
       });
     });
 
-    // Cierre mediante botón, clic en el fondo o Escape.
-    lightboxClose.addEventListener("click", closeLightbox);
-
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) {
-        closeLightbox();
-      }
+    // Captura ampliada: <dialog> nativo (Esc cierra, el foco vuelve al botón que lo abrió).
+    const box = document.getElementById("showcase-lightbox") as HTMLDialogElement | null;
+    const big = box?.querySelector("img");
+    root.querySelectorAll<HTMLButtonElement>(".shot").forEach((s) => {
+      s.addEventListener("click", () => {
+        if (!box || !big) return;
+        big.src = s.dataset.full ?? "";
+        big.alt = s.dataset.alt ?? "";
+        box.showModal();
+      });
     });
-
-    lightbox.addEventListener("cancel", () => {
-      closeLightbox();
+    box?.querySelector(".close")?.addEventListener("click", () => box.close());
+    box?.addEventListener("click", (e) => {
+      if (e.target === box) box.close();
     });
-
-    lightbox.addEventListener("close", () => {
-      if (lightboxOpen) {
-        lightboxOpen = false;
-        lightboxContent.replaceChildren();
-        schedule();
-      }
-    });
-
-    // Recalcula las dimensiones cuando cambia el viewport.
-    const resizeObserver = new ResizeObserver(() => {
-      measure();
-
-      track.classList.add("jump");
-      offset();
-
-      void track.offsetWidth;
-      track.classList.remove("jump");
-    });
-
-    resizeObserver.observe(track);
-
-    // Inicialización.
-    measure();
-    track.classList.add("jump");
-    offset();
-    paint();
-
-    void track.offsetWidth;
-    track.classList.remove("jump");
   }
 </script>

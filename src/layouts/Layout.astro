@@ -211,34 +211,8 @@ const jsonLd = {
 
   <body>
     <Intro />
-    <div class="pointer-glow" aria-hidden="true"></div>
     <slot />
     <script>
-      // Luz que sigue al puntero: dos variables en :root, actualizadas como máximo una vez por frame.
-      if (
-        matchMedia("(hover: hover)").matches &&
-        !matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
-        let raf = 0,
-          px = 0,
-          py = 0;
-        const root = document.documentElement;
-        window.addEventListener(
-          "pointermove",
-          (e) => {
-            px = e.clientX;
-            py = e.clientY;
-            if (raf) return;
-            raf = requestAnimationFrame(() => {
-              root.style.setProperty("--cx", `${px}px`);
-              root.style.setProperty("--cy", `${py}px`);
-              raf = 0;
-            });
-          },
-          { passive: true },
-        );
-      }
-
       // Scroll-reveal con IntersectionObserver (nunca listeners de scroll).
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const els = document.querySelectorAll<HTMLElement>(".reveal:not(.in)");
