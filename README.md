@@ -47,7 +47,7 @@ Sigue el manual de marca del diseñador, sobre el sistema Nocturne.
 |---|---|
 | Colores | Dark Blue `#12141e`, Purple `#522f9d`, Light Purple `#8f84d3` y White `#e9e9ed`, con dos gradientes de marca |
 | Temas | Oscuro (predeterminado) y claro; se elige con el botón del header o sigue al sistema |
-| Tipografía | Magnetik (variable); mientras no esté el archivo, se usa la del sistema |
+| Tipografía | [Inter](https://rsms.me/inter/), cargada desde Google Fonts |
 | Imagen | Cintas 3D del manual en el hero y en el cierre |
 | Formas | Botones y campos de esquinas suaves (10px), tarjetas de 24px |
 | Íconos | [Phosphor](https://phosphoricons.com/) |
