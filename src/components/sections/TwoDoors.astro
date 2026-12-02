@@ -1,12 +1,10 @@
 ---
 import Button from "@components/ui/Button.astro";
 import Eyebrow from "@components/ui/Eyebrow.astro";
-import { mailto } from "../../config";
 
-// Mientras la página de Central no esté disponible,
-// el botón permite solicitar información por correo.
-const CENTRAL_HREF = mailto("Quiero saber más de Central by Coworkers");
-
+// Mientras no exista una página propia de Central, los dos botones llevan al formulario de contacto
+// con el mensaje ya escrito (ver el script al final). Cuando exista la página, basta cambiar el
+// `href` del botón de Central.
 // Las dos ofertas pesan lo mismo: mismo esqueleto (kicker, título, texto, tres puntos, botón).
 // Sin foto a propósito: la de archivo era provisional y una sola foto inclinaba la balanza.
 const offers = [
@@ -33,8 +31,9 @@ const offers = [
         text: "Sin licencia por usuario: cuesta lo mismo con cinco personas que con cincuenta.",
       },
     ],
-    cta: "Conocer Central",
-    href: CENTRAL_HREF,
+    cta: "Ver cómo funciona Central",
+    href: "#agendar",
+    prefill: "Quiero saber más de Central.",
     variant: "primary",
   },
   {
@@ -62,6 +61,7 @@ const offers = [
     ],
     cta: "Contarnos qué necesitas",
     href: "#agendar",
+    prefill: "Quiero contarles qué necesito a medida.",
     variant: "primary",
   },
 ];
@@ -83,7 +83,13 @@ const offers = [
 
     <div class="doors">
       {offers.map((o, i) => (
-        <article class="offer reveal" id={o.id} data-delay={i} data-spotlight>
+        <article
+          class="offer reveal"
+          id={o.id}
+          data-delay={i}
+          data-spotlight
+          data-prefill={o.prefill}
+        >
           <p class="kicker">{o.kicker}</p>
           <h3>
             {o.title} <em>{o.accent}</em>
@@ -328,4 +334,26 @@ const offers = [
         card.style.setProperty("--my", `${event.clientY - rect.top}px`);
       });
     });
+
+  // Al elegir una oferta, el formulario de contacto queda con su mensaje. Solo se escribe si el
+  // campo está vacío o todavía tiene un mensaje nuestro: nunca pisa lo que la persona ya escribió.
+  const cards = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-prefill]")
+  );
+  const ours = new Set(cards.map((c) => c.dataset.prefill?.trim()));
+
+  cards.forEach((card) => {
+    card.querySelector("a.btn")?.addEventListener("click", () => {
+      const field = document.querySelector<HTMLTextAreaElement>(
+        '#agendar textarea[name="mensaje"]'
+      );
+      const text = card.dataset.prefill ?? "";
+      if (!field || !text) return;
+      const current = field.value.trim();
+      if (current === "" || ours.has(current)) {
+        field.value = text;
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+  });
 </script>
