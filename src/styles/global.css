@@ -56,6 +56,13 @@
   --error: #d1746a;
   --error-200: #f2d4cf;
 
+  /* Colores fijos de marca que no cambian con el tema: la ventana de las capturas de Central es
+     siempre oscura, porque las capturas lo son. */
+  --ink: #12141e;
+  --ink-2: #1b1d2c;
+  --ink-3: #3a3a4a;
+  --paper: #e9e9ed;
+
   --grad-1: linear-gradient(90deg, #e9e9ed, #522f9d);
   --grad-2: linear-gradient(90deg, #12141e, #522f9d);
   /* Texto con degradado: en oscuro blanco a Light Purple, en claro Dark Blue a Purple. */

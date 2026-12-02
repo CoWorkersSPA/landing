@@ -31,7 +31,7 @@ La página se arma en este orden dentro de `src/pages/index.astro`:
 | Hero | Titular rotativo "Tu pyme, …" sobre resultados del cliente, con las dos vías de entrada |
 | Nos llaman cuando | Dos fechas con fuente (15 de octubre y 40 días), sobre la única banda saturada de la página |
 | Dos formas de resolverlo | Tarjetas gemelas de Central y de software a medida, del mismo tamaño y esqueleto |
-| Así se ve lo que instalamos | Carrusel de capturas reales de los módulos |
+| Así se ve Central | Una captura con cinco pestañas: cobros, proyectos, correo, archivos y accesos |
 | Cómo trabajamos | Cuatro pasos sobre una línea |
 | Lo que puedes exigirnos | Los cuatro compromisos en una rejilla 2×2 |
 | Equipo | La historia corta de los cinco socios |
@@ -127,7 +127,7 @@ El texto de la página sale de [`docs/MENSAJES.md`](docs/MENSAJES.md), el marco 
 ├── public/
 │   ├── img/
 │   │   ├── marca/           # Cintas 3D del manual de marca
-│   │   └── productos/       # Capturas del carrusel
+│   │   └── productos/       # Capturas de Central (pestañas)
 │   ├── llms.txt             # Resumen para asistentes de IA
 │   └── robots.txt
 ├── src/
@@ -160,7 +160,7 @@ El texto de la página sale de [`docs/MENSAJES.md`](docs/MENSAJES.md), el marco 
 | Textos de una sección | El array del frontmatter de su componente en `src/components/sections/` |
 | Titulares rotativos del hero | `phrases` en `Hero.astro` |
 | Correo y WhatsApp | `src/config.ts` |
-| Capturas del carrusel | `public/img/productos/` |
+| Capturas de Central | `public/img/productos/central-*.webp`, y las pestañas en `ProductShowcase.astro` |
 | Cintas del manual de marca | `public/img/marca/` |
 
 ## Licencia

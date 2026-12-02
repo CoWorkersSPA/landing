@@ -30,7 +30,7 @@ Orden de secciones en `index.astro`, de arriba a abajo:
 1. `Hero` — titular rotativo "Tu pyme, …" a gran escala sobre resultados del cliente, sin nombrar un producto, + apoyo con las dos vías. Sin foto hasta que exista una propia (tablet en un mostrador); una de archivo aquí es una prueba falsa
 2. `PainFacts` — "Nos llaman cuando": 15 de octubre y 40 días, con fuente, sobre la banda índigo
 3. `TwoDoors` — dos tarjetas gemelas del mismo tamaño y esqueleto (kicker, título, texto, tres puntos, botón): Central ("Ya está hecho") y a medida ("Hecho para cómo trabajas tú"). Sin foto a propósito: una sola foto inclinaba la balanza hacia Central
-4. `ProductShowcase` — "Así se ve lo que instalamos": carrusel de capturas reales (`public/img/productos/`). Una lámina sin su archivo no sale en el build; sin ninguna, la sección desaparece. Las capturas no muestran nombres ni logos del motor
+4. `ProductShowcase` — "Así se ve Central": una sola captura enmarcada con cinco pestañas (cobros y contabilidad, proyectos y presupuesto, correo, archivos, accesos), ordenadas por importancia; clic la amplía. Solo se carga la captura activa. Las capturas (`public/img/productos/central-*.webp`) usan datos de ejemplo y lo dicen en el texto. Una pestaña sin su archivo no sale en el build; sin ninguna, la sección desaparece. Las capturas no muestran nombres ni logos del motor
 5. `HowWeWork` — "Cuatro pasos. Ningún manual.", cuatro pasos sobre una línea
 6. `Guarantees` — "Lo que puedes exigirnos": los cuatro pilares en 2×2
 7. `Team` — historia corta sobre foto a sangre (la puerta para estudiantes está comentada hasta que se abra el reclutamiento)
