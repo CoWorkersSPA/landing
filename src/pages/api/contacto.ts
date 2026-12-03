@@ -5,8 +5,9 @@
 // Entrega el formulario a nuestro propio servidor de correo: firma los datos y la API de Correo
 // los deja en los buzones de hola@. No interviene ningún proveedor de envío.
 //
-// Variable de entorno requerida en Vercel: CONTACTO_SECRETO (CONTACTO_URL solo para pruebas).
-// Sin el secreto la función responde 503 y el formulario muestra el correo como alternativa.
+// Variables de entorno requeridas en Vercel: CONTACTO_SECRETO y TURNSTILE_SECRETO (CONTACTO_URL solo
+// para pruebas). Sin cualquiera de los dos la función responde 503 y el formulario muestra el correo
+// como alternativa.
 
 import type { APIContext } from "astro";
 import { createHmac } from "node:crypto";
@@ -15,9 +16,35 @@ export const prerender = false;
 
 const BUZON = "hola@coworkers.cl";
 const API = "https://central.coworkers.cl/correo/entrada/contacto";
+const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
 /** Mínimo de segundos entre que se pinta el formulario y se envía. Un bot rellena al instante. */
 const MIN_SEGUNDOS = 3;
+
+/** Cloudflare dice si el token del formulario es bueno. Ante cualquier duda, no pasa. */
+async function esPersona(
+  secreto: string,
+  token: unknown,
+  ip: string,
+): Promise<boolean> {
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  try {
+    const r = await fetch(SITEVERIFY, {
+      method: "POST",
+      body: new URLSearchParams({
+        secret: secreto,
+        response: token,
+        remoteip: ip,
+      }),
+      signal: AbortSignal.timeout(3_000),
+    });
+    const { success } = (await r.json()) as { success?: unknown };
+    return success === true;
+  } catch (e) {
+    console.error("[contacto] no se pudo verificar Turnstile", e);
+    return false;
+  }
+}
 
 /** Ventana y tope por IP. Es memoria del contenedor: se pierde en frío y no se comparte entre
  *  instancias. Frena el ruido repetido, no un ataque distribuido; para eso está el honeypot. */
@@ -89,13 +116,18 @@ export async function POST({
   // Se responde 200 a propósito: el bot cree que funcionó y no reintenta.
   if (limpiar(datos.empresa_web, 200)) return responder(200, {});
 
-  const abierto = Number(datos.ts);
-  if (
-    Number.isFinite(abierto) &&
-    (Date.now() - abierto) / 1000 < MIN_SEGUNDOS
-  ) {
-    return responder(200, {});
-  }
+  const noVerificado = () =>
+    responder(400, {
+      error:
+        "No pudimos verificar el envío. Reintenta o escríbenos a " +
+        BUZON +
+        ".",
+    });
+
+  // Sin `ts` válido (o enviado demasiado rápido) no sale nada. Se responde con error y no con un
+  // falso «listo»: una persona sin JavaScript o con el reloj corrido tiene que enterarse.
+  const abierto = Number(datos.ts || NaN);
+  if (!((Date.now() - abierto) / 1000 >= MIN_SEGUNDOS)) return noVerificado();
 
   const nombre = limpiar(datos.nombre, 120);
   const telefono = limpiar(datos.telefono, 40);
@@ -112,13 +144,18 @@ export async function POST({
 
   const secreto =
     process.env.CONTACTO_SECRETO ?? import.meta.env?.CONTACTO_SECRETO;
+  const turnstile =
+    process.env.TURNSTILE_SECRETO ?? import.meta.env?.TURNSTILE_SECRETO;
   const fallo = (estado: number) =>
     responder(estado, {
       error: "No pudimos enviarlo. Escríbenos a " + BUZON + ".",
     });
-  if (!secreto) {
-    console.error("[contacto] falta CONTACTO_SECRETO");
+  if (!secreto || !turnstile) {
+    console.error("[contacto] falta CONTACTO_SECRETO o TURNSTILE_SECRETO");
     return fallo(503);
+  }
+  if (!(await esPersona(turnstile, datos["cf-turnstile-response"], ip))) {
+    return noVerificado();
   }
 
   const cuerpo = JSON.stringify({ nombre, telefono, correo, mensaje, ip });
@@ -138,8 +175,9 @@ export async function POST({
         },
         body: cuerpo,
         redirect: "manual",
-        // Menos que los 10 s en que Vercel puede cortar la función con su propia página de error.
-        signal: AbortSignal.timeout(8_000),
+        // Con los 3 s de Turnstile, menos que los 10 s en que Vercel puede cortar la función con su
+        // propia página de error.
+        signal: AbortSignal.timeout(6_000),
       },
     );
 

@@ -6,9 +6,12 @@
 // Funciona sin JavaScript: postea nativo a /api/contacto y Vercel responde JSON. Con JavaScript
 // se envía por fetch y la respuesta se pinta en la misma página, sin salir.
 //
-// Antispam sin captcha (un captcha de terceros trae otro encargado del tratamiento, ver
-// /privacidad): campo trampa oculto + tiempo mínimo desde que se pintó el formulario.
+// Antispam: campo trampa oculto, tiempo mínimo desde que se pintó el formulario y Cloudflare
+// Turnstile (ver /privacidad), que se carga recién cuando alguien entra al formulario. Sin JavaScript
+// no hay token: el envío se rechaza y /gracias#problema ofrece el correo.
 import { EMAIL } from "../../config";
+
+const SITIO = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
 <form class="cf" method="POST" action="/api/contacto" novalidate>
@@ -72,6 +75,8 @@ import { EMAIL } from "../../config";
     </label>
   </div>
   <input type="hidden" name="ts" value="" />
+
+  <div class="cf-turnstile" data-sitekey={SITIO} data-language="es"></div>
 
   <div class="cf-pie">
     <button type="submit" class="btn btn-primary btn-md">
@@ -242,6 +247,17 @@ import { EMAIL } from "../../config";
     const etiqueta = f.querySelector("[data-cf-etiqueta]");
     const original = etiqueta?.textContent ?? "Agendar 30 min";
 
+    f.addEventListener(
+      "focusin",
+      () => {
+        const s = document.createElement("script");
+        s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+        s.async = true;
+        document.head.append(s);
+      },
+      { once: true },
+    );
+
     const pintar = (tono, html) => {
       if (!estado) return;
       estado.hidden = false;
@@ -296,6 +312,7 @@ import { EMAIL } from "../../config";
         );
       } finally {
         if (!enviado) {
+          window.turnstile?.reset(); // cada token sirve una sola vez
           if (boton) boton.disabled = false;
           if (etiqueta) etiqueta.textContent = original;
         }
