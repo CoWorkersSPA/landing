@@ -222,6 +222,23 @@ const SITIO = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     cursor: progress;
   }
 
+  /* Ya enviado: todo queda visiblemente cerrado, sin hover ni brillo, y el widget sobra. */
+  .cf[data-enviado] :is(input, textarea, button):disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    border-color: var(--divider);
+  }
+  .cf[data-enviado] button:disabled {
+    background: transparent;
+    color: var(--text);
+    box-shadow: none;
+    transform: none;
+  }
+  .cf[data-enviado] button::before,
+  .cf[data-enviado] .cf-turnstile {
+    display: none;
+  }
+
   @media (max-width: 599px) {
     .cf-row {
       grid-template-columns: 1fr;
@@ -288,6 +305,7 @@ const SITIO = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
         if (r.ok) {
           enviado = true;
+          f.dataset.enviado = "";
           f.querySelectorAll("input, textarea, button").forEach((el) => {
             if (el.type !== "hidden") el.disabled = true;
           });
