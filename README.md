@@ -103,6 +103,8 @@ Las variables de entorno están documentadas en [`.env.schema`](.env.schema), qu
 | Variable | Uso |
 |---|---|
 | `CONTACTO_SECRETO` | Secreto compartido con la API de Correo: firma cada envío del formulario hacia hola@coworkers.cl |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Clave pública de Cloudflare Turnstile; entra en el build |
+| `TURNSTILE_SECRETO` | Clave secreta de Turnstile: la función verifica con ella cada envío |
 
 Para generarlo:
 
@@ -110,7 +112,7 @@ Para generarlo:
 openssl rand -hex 32
 ```
 
-Si falta, `/api/contacto` responde 503 y el formulario le indica a la persona que escriba por correo; la página no se cae. En producción las variables se cargan en Vercel (Settings → Environment Variables). El archivo `.env` contiene secretos y no debe subirse al repositorio.
+Si falta alguno de los secretos, `/api/contacto` responde 503 y el formulario le indica a la persona que escriba por correo; la página no se cae. En producción las variables se cargan en Vercel (Settings → Environment Variables). El archivo `.env` contiene secretos y no debe subirse al repositorio.
 
 Los datos de contacto (correo y WhatsApp) están en [`src/config.ts`](src/config.ts).
 

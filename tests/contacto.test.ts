@@ -11,20 +11,35 @@ const DATOS = {
   correo: "ana.cliente@example.cl",
   mensaje: "Quiero una reunión",
 };
+const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+/** Lo que agrega el navegador además de lo que escribe la persona. */
+const navegador = () => ({
+  ts: String(Date.now() - 10_000),
+  "cf-turnstile-response": "token-bueno",
+});
 
 const firma = (momento: string, cuerpo: string) =>
   createHmac("sha256", SECRETO).update(`${momento}.${cuerpo}`).digest("hex");
 
 let llamadas: { url: string; init: RequestInit }[] = [];
 let responde: () => Response;
+let verificaciones: URLSearchParams[] = [];
+let verifica: () => Response;
 let visitante = 0;
 
 beforeEach(() => {
   process.env.CONTACTO_SECRETO = SECRETO;
+  process.env.TURNSTILE_SECRETO = "t0ken";
+  verificaciones = [];
+  verifica = () => Response.json({ success: true });
   delete process.env.CONTACTO_URL;
   llamadas = [];
   responde = () => new Response(null, { status: 200 });
   globalThis.fetch = (async (url: string, init: RequestInit) => {
+    if (url === SITEVERIFY) {
+      verificaciones.push(init.body as URLSearchParams);
+      return verifica();
+    }
     llamadas.push({ url, init });
     return responde();
   }) as typeof fetch;
@@ -32,7 +47,12 @@ beforeEach(() => {
 });
 
 /** Cada envío sale de una IP distinta para no chocar con el límite de la propia función. */
-async function enviar(datos: Record<string, string> = DATOS, nativo = false) {
+async function enviar(
+  campos: Record<string, string | undefined> = DATOS,
+  nativo = false,
+) {
+  // Un campo en `undefined` no viaja: así se prueba que falte.
+  const datos = JSON.parse(JSON.stringify({ ...navegador(), ...campos }));
   const ip = `203.0.113.${++visitante}`;
   const request = new Request("https://coworkers.cl/api/contacto", {
     method: "POST",
@@ -71,7 +91,10 @@ test("firma y envía los campos con la IP del visitante", async () => {
 test("deja de esperar antes de que Vercel corte la función a los 10 s", async (t) => {
   const plazo = t.mock.method(AbortSignal, "timeout");
   await enviar();
-  assert.equal(plazo.mock.calls[0].arguments[0], 8_000);
+  assert.deepEqual(
+    plazo.mock.calls.map((c) => c.arguments[0]),
+    [3_000, 6_000],
+  );
 });
 
 test("CONTACTO_URL reemplaza la dirección", async () => {
@@ -135,7 +158,64 @@ test("la trampa antibots responde 200 sin enviar", async () => {
   assert.equal(llamadas.length, 0);
 });
 
-test("sin JavaScript redirige a /gracias", async () => {
+for (const [caso, ts] of Object.entries({
+  "sin ts": undefined,
+  "ts vacío": "",
+  "ts que no es número": "ayer",
+  "ts de recién": String(Date.now() + 60_000),
+})) {
+  test(`${caso}: se rechaza sin generar correo`, async () => {
+    const { r } = await enviar({ ...DATOS, ts });
+    assert.equal(r.status, 400);
+    assert.match((await r.json()).error, /hola@coworkers\.cl/);
+    assert.equal(llamadas.length + verificaciones.length, 0);
+  });
+}
+
+test("el token de Turnstile se verifica con el secreto y la IP", async () => {
+  const { ip } = await enviar();
+  assert.deepEqual(Object.fromEntries(verificaciones[0]), {
+    secret: "t0ken",
+    response: "token-bueno",
+    remoteip: ip,
+  });
+});
+
+for (const [caso, preparar] of Object.entries({
+  "sin token": () => ({ "cf-turnstile-response": undefined }),
+  "token rechazado": () => {
+    verifica = () => Response.json({ success: false });
+    return {};
+  },
+  "Turnstile caído": () => {
+    verifica = () => {
+      throw new TypeError("fetch failed");
+    };
+    return {};
+  },
+})) {
+  test(`${caso}: se rechaza y ofrece el correo`, async () => {
+    const { r } = await enviar({ ...DATOS, ...preparar() });
+    assert.equal(r.status, 400);
+    assert.match((await r.json()).error, /hola@coworkers\.cl/);
+    assert.equal(llamadas.length, 0);
+  });
+}
+
+test("sin secreto de Turnstile responde 503", async () => {
+  delete process.env.TURNSTILE_SECRETO;
+  const { r } = await enviar();
+  assert.equal(r.status, 503);
+  assert.equal(llamadas.length, 0);
+});
+
+test("sin JavaScript no hay token: va al aviso de problema", async () => {
+  const { r } = await enviar({ ...DATOS, ts: "" }, true);
+  assert.equal(r.headers.get("location"), "/gracias#problema");
+  assert.equal(llamadas.length, 0);
+});
+
+test("el envío nativo con todo en regla redirige a /gracias", async () => {
   const bien = await enviar(DATOS, true);
   assert.equal(bien.r.status, 303);
   assert.equal(bien.r.headers.get("location"), "/gracias");
